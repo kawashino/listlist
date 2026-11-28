@@ -101,6 +101,7 @@
 <div class="custom-panel" id="customPanel">
   <div class="cp-header">
     <h3>🎨 Кастомизация</h3>
+    <button class="icon-btn" onclick="toggleConstructor()" title="Открыть конструктор">🎨</button>
     <button class="icon-btn" onclick="toggleCustom()">✕</button>
   </div>
   <div class="cp-tabs">
@@ -287,6 +288,10 @@
 </div>
 
 <!-- MODAL -->
+<!-- CONSTRUCTOR PANEL -->
+<div class="panel-dim" id="constructorDim" onclick="toggleConstructor()" style="display:none"></div>
+<div class="custom-panel" id="constructorPanel" style="display:none"></div>
+
 <div class="overlay" id="overlay" onclick="maybeClose(event)">
   <div class="modal">
     <div class="modal-title" id="modalTitle">Добавить</div>

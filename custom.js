@@ -18,7 +18,9 @@ const CD = {
   },
   customCats:[],
   rgb:{ border:false, text:false, accent:false, header:false, card:false, metaText:false, speed:3, sat:80, light:55 },
-  ui:{ layout:'top', tools:'collapse', toolsOpen:false, view:'list', colsM:1, galMin:150, maxw:860, gap:10, tl:1, btnS:30, pw:46, cardSize:100, showPoster:true, showNotes:true, showChips:true, chipsWrap:false, actHover:false, showSync:true, logo:'', posterColor:true, glow:0, glowC:'#7c5cfc', grad:false, gA:'#7c5cfc', gB:'#ec4899', par:false, parS:20, css:'', nav:false, fabL:false, hide:true, cols:2, dens:1, vib:true, video:'', split:false }
+  ui:{ layout:'top', tools:'collapse', toolsOpen:false, view:'list', colsM:1, galMin:150, maxw:860, gap:10, tl:1, btnS:30, pw:46, cardSize:100, showPoster:true, showNotes:true, showChips:true, chipsWrap:false, actHover:false, showSync:true, logo:'', posterColor:true, glow:0, glowC:'#7c5cfc', grad:false, gA:'#7c5cfc', gB:'#ec4899', par:false, parS:20, css:'', nav:false, fabL:false, hide:true, cols:2, dens:1, vib:true, video:'', split:false },
+  constructorMode: false,
+  customFont: null,
 };
 let C = JSON.parse(JSON.stringify(CD));
 
@@ -34,7 +36,7 @@ function stopRgb(){ if(rgbRaf){cancelAnimationFrame(rgbRaf);rgbRaf=null;} }
 function applyRgbFrame(){
   const h=rgbHue, s=C.rgb.sat, l=C.rgb.light, r=document.documentElement;
   if(C.rgb.border) r.style.setProperty('--border-color', hsla(h,s,l,C.borderOpacity/100));
-  if(C.rgb.text)   document.querySelectorAll('.item-title').forEach(el=>el.style.color=hsl(h,s,l));
+  if(C.rgb.text){ document.querySelectorAll('.item-title').forEach(el=>el.style.color=hsl(h,s,l)); r.style.setProperty('--card-text',hsl(h,s,l)); r.style.setProperty('--card-meta-text',hsl((h+40)%360,s,l)); }
   if(C.rgb.metaText) document.querySelectorAll('.item-meta').forEach(el=>el.style.color=hsl((h+40)%360,s,l));
   if(C.rgb.accent){ r.style.setProperty('--accent',hsl(h,s,l)); r.style.setProperty('--accent2',hsl((h+30)%360,s,Math.min(l+15,90))); r.style.setProperty('--accent-glow',hsla(h,s,l,0.3)); }
   if(C.rgb.header) r.style.setProperty('--header-bg', hsla(h,s,Math.max(l-30,10),C.headerOpacity/100));
@@ -46,7 +48,143 @@ function setRgbSpeed(v){ C.rgb.speed=+v; document.getElementById('rgbSpeedVal').
 function setRgbSat(v)  { C.rgb.sat=+v;   document.getElementById('rgbSatVal').textContent=v+'%';   saveCustom(); }
 function setRgbLight(v){ C.rgb.light=+v;  document.getElementById('rgbLightVal').textContent=v+'%'; saveCustom(); }
 
-// ===== SAVE / LOAD =====
+// ===== ПРЕСЕТЫ (шаблоны) =====
+const PRESETS = {
+  'Минимал': { accent:'#ffffff', pageBgColor:'#0a0a0a', cardBgColor:'#1a1a1a', cardTextColor:'#e0e0e0', cardMetaColor:'#888', borderColorRaw:'#333', borderRadius:4, font:'Inter', fontSize:14, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:0,grad:false,par:false,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+  'Неон': { accent:'#00f0ff', pageBgColor:'#05000f', cardBgColor:'#12002b', cardTextColor:'#e0faff', borderColorRaw:'#ff00e6', borderRadius:8, font:'Russo One', rgb:{border:true,text:true,accent:true,header:true,card:false,metaText:true,speed:2,sat:90,light:60}, ui:{glow:20,glowC:'#00f0ff',grad:true,gA:'#00f0ff',gB:'#ff00e6',par:true,parS:25,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+  'Сакура': { accent:'#ff7eb6', pageBgColor:'#1a0f14', cardBgColor:'#2a1520', cardTextColor:'#ffe6ef', cardMetaColor:'#d9a3b8', borderColorRaw:'#ff9ec7', borderRadius:16, font:'Comfortaa', fontSize:15, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:8,glowC:'#ff7eb6',grad:false,par:true,parS:15,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+  'Терминал': { accent:'#22ff66', pageBgColor:'#000000', cardBgColor:'#001a08', cardTextColor:'#22ff66', cardMetaColor:'#14a040', borderColorRaw:'#22ff66', borderWidth:1, borderRadius:2, font:'Fira Code', fontSize:13, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:0,grad:false,par:false,showPoster:false,showNotes:true,showChips:true,view:'list',cols:1,dens:1.2} },
+  'Галерея': { accent:'#a855f7', pageBgColor:'#0d0f1a', cardBgColor:'#1e2340', cardTextColor:'#e8eaf6', borderRadius:12, font:'Inter', fontSize:14, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:5,glowC:'#a855f7',grad:false,par:false,showPoster:true,showNotes:false,showChips:false,view:'gal',cols:3,dens:1,galMin:180} },
+  'Компакт': { accent:'#7c5cfc', pageBgColor:'#0d0f1a', cardBgColor:'#1e2340', cardTextColor:'#e8eaf6', borderRadius:8, font:'Inter', fontSize:12, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:0,grad:false,par:false,showPoster:false,showNotes:false,showChips:true,view:'cmp',cols:1,dens:1.4,tl:1} },
+  'Ретро': { accent:'#f59e0b', pageBgColor:'#1b1033', cardBgColor:'#2b1b52', cardTextColor:'#fff3c4', borderColorRaw:'#f59e0b', borderWidth:3, borderRadius:0, font:'Press Start 2P', fontSize:10, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:0,grad:false,par:false,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+  'Океан': { accent:'#06b6d4', pageBgColor:'#0a1628', cardBgColor:'#0f2847', cardTextColor:'#e0f4ff', cardMetaColor:'#7dd3fc', borderColorRaw:'#06b6d4', borderRadius:14, font:'Nunito', fontSize:15, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:10,glowC:'#06b6d4',grad:false,par:true,parS:20,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+  'Закат': { accent:'#ec4899', pageBgColor:'#1a0f0f', cardBgColor:'#2a1520', cardTextColor:'#ffe6ef', cardMetaColor:'#f9a8d4', borderColorRaw:'#ec4899', borderRadius:12, font:'Raleway', fontSize:15, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:12,glowC:'#ec4899',grad:true,gA:'#ec4899',gB:'#f97316',par:true,parS:18,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+  'Лес': { accent:'#22c55e', pageBgColor:'#0a1a0f', cardBgColor:'#0f2a15', cardTextColor:'#e0ffe6', cardMetaColor:'#86efac', borderColorRaw:'#22c55e', borderRadius:10, font:'Comfortaa', fontSize:14, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:8,glowC:'#22c55e',grad:false,par:true,parS:15,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+  'Киберпанк': { accent:'#f97316', pageBgColor:'#0a0a0f', cardBgColor:'#12121a', cardTextColor:'#f0f0ff', borderColorRaw:'#f97316', borderWidth:2, borderRadius:0, font:'Fira Code', fontSize:13, rgb:{border:true,text:false,accent:true,header:true,card:false,metaText:false,speed:1.5,sat:100,light:65}, ui:{glow:25,glowC:'#f97316',grad:true,gA:'#f97316',gB:'#a855f7',par:true,parS:30,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+  'Minecraft': { accent:'#5cb85c', pageBgColor:'#1a1a2e', cardBgColor:'#2a2a3e', cardTextColor:'#ffffff', borderColorRaw:'#5cb85c', borderWidth:2, borderRadius:0, font:'Minecraft', fontSize:14, rgb:{border:false,text:false,accent:false,header:false,card:false,metaText:false,speed:3,sat:80,light:55}, ui:{glow:0,grad:false,par:false,showPoster:true,showNotes:true,showChips:true,view:'list',cols:2,dens:1} },
+};
+
+function applyPreset(name) {
+  const p = PRESETS[name]; if (!p) return;
+  const { ui, rgb, ...rest } = p;
+  Object.assign(C, rest);
+  if (ui) C.ui = { ...C.ui, ...ui };
+  if (rgb) C.rgb = { ...C.rgb, ...rgb };
+  saveCustom(); applyCustom(); syncControls(); if (anyRgbOn()) startRgb(); else stopRgb();
+  toast('Применён шаблон: ' + name);
+}
+function toggleConstructor() {
+  C.constructorMode = !C.constructorMode;
+  saveCustom();
+  const panel = document.getElementById('constructorPanel');
+  const dim = document.getElementById('constructorDim');
+  if (panel) {
+    panel.style.display = C.constructorMode ? 'flex' : 'none';
+    panel.classList.toggle('open', C.constructorMode);
+  }
+  if (dim) dim.style.display = C.constructorMode ? 'block' : 'none';
+  if (C.constructorMode) renderConstructor();
+}
+
+function renderConstructor() {
+  const panel = document.getElementById('constructorPanel');
+  if (!panel) return;
+  const presets = Object.keys(PRESETS).map(n => `<button class="upload-btn" onclick="applyPreset('${n}')" style="margin:4px">${n}</button>`).join('');
+  panel.innerHTML = `
+    <div class="modal-title">🎨 Конструктор</div>
+    <div class="cs"><div class="cs-title">Шаблоны</div><div style="display:flex;flex-wrap:wrap;gap:4px">${presets}</div></div>
+    <div class="sep"></div>
+    <div class="cs"><div class="cs-title">Свой пресет</div>
+      <div class="cr"><input id="presetName" class="cp-select" placeholder="Название пресета"><button class="upload-btn" onclick="savePreset()">💾 Сохранить текущее</button></div>
+      <div id="userPresets" style="margin-top:8px"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="cs"><div class="cs-title">Шрифт</div>
+      <select class="cp-select" onchange="setCustomFont(this.value)">
+        <option value="">Системный</option>
+        <option value="Inter">Inter</option>
+        <option value="Roboto">Roboto</option>
+        <option value="Montserrat">Montserrat</option>
+        <option value="Playfair Display">Playfair Display</option>
+        <option value="Fira Code">Fira Code</option>
+        <option value="Russo One">Russo One</option>
+        <option value="Unbounded">Unbounded</option>
+        <option value="Comfortaa">Comfortaa</option>
+        <option value="Raleway">Raleway</option>
+        <option value="Nunito">Nunito</option>
+        <option value="Press Start 2P">Press Start 2P</option>
+        <option value="Minecraft">Minecraft</option>
+      </select>
+      <div style="margin-top:8px"><input type="file" accept=".woff,.woff2,.ttf,.otf" onchange="loadCustomFont(this)"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="toggleConstructor()">Закрыть</button></div>`;
+  renderUserPresets();
+}
+
+function renderUserPresets() {
+  const el = document.getElementById('userPresets');
+  if (!el) return;
+  const presets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
+  el.innerHTML = Object.keys(presets).map(n => `<button class="upload-btn" onclick="applyUserPreset('${n}')" style="margin:4px">${n} <span onclick="event.stopPropagation();deleteUserPreset('${n}')" style="cursor:pointer;margin-left:4px">✕</span></button>`).join('') || '<small style="color:var(--text3)">Нет сохранённых пресетов</small>';
+}
+
+function savePreset() {
+  const name = (document.getElementById('presetName')?.value || '').trim();
+  if (!name) { toast('Введи название пресета'); return; }
+  const presets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
+  const { bg, icons, customCats, rgb, ...p } = C;
+  presets[name] = { ...p, ui: { ...C.ui }, rgb: { ...C.rgb } };
+  localStorage.setItem('wl_user_presets', JSON.stringify(presets));
+  renderUserPresets();
+  toast('Пресет «' + name + '» сохранён');
+}
+
+function applyUserPreset(name) {
+  const presets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
+  const p = presets[name];
+  if (!p) return;
+  const { ui, rgb, ...rest } = p;
+  Object.assign(C, rest);
+  if (ui) C.ui = { ...C.ui, ...ui };
+  if (rgb) C.rgb = { ...C.rgb, ...rgb };
+  saveCustom(); applyCustom(); syncControls();
+  if (anyRgbOn()) startRgb(); else stopRgb();
+  toast('Применён пресет: ' + name);
+}
+
+function deleteUserPreset(name) {
+  const presets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
+  delete presets[name];
+  localStorage.setItem('wl_user_presets', JSON.stringify(presets));
+  renderUserPresets();
+  toast('Пресет удалён');
+}
+
+async function loadCustomFont(inp) {
+  const f = inp.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const dataUrl = e.target.result;
+    const fontName = 'CustomFont_' + Date.now();
+    const style = document.createElement('style');
+    style.textContent = `@font-face { font-family: '${fontName}'; src: url('${dataUrl}'); }`;
+    document.head.appendChild(style);
+    C.customFont = { name: fontName, dataUrl };
+    C.font = fontName;
+    saveCustom(); applyCustom(); syncControls();
+    toast('Шрифт загружен: ' + f.name);
+  };
+  reader.readAsDataURL(f);
+}
+
+function setCustomFont(v) {
+  if (v) { C.font = v; }
+  else if (C.customFont) { C.font = C.customFont.name; }
+  else { C.font = 'Inter'; }
+  saveCustom(); applyCustom(); syncControls();
+}
 function saveCustom(){
   try{ localStorage.setItem('wl_custom', JSON.stringify(C)); }catch(e){}
   emit('customSaved');
@@ -84,8 +222,16 @@ function applyCustom(){
   if(C.cardShadow){ r.style.setProperty('--card-shadow',`0 2px 12px rgba(${hexToRgb(C.cardShadowColor||'#000000')},${(C.cardShadowOpacity||30)/100})`); }
   else r.style.setProperty('--card-shadow','none');
   // font
-  const fontMap={'Press Start 2P':"'Press Start 2P',monospace",'Fira Code':"'Fira Code',monospace",'Russo One':"'Russo One',sans-serif",'Unbounded':"'Unbounded',sans-serif",'Comfortaa':"'Comfortaa',cursive",'Raleway':"'Raleway',sans-serif",'Nunito':"'Nunito',sans-serif",'Inter':"'Inter',sans-serif"};
-  r.style.setProperty('--font', fontMap[C.font]||"'Inter',sans-serif");
+  if (C.customFont && C.customFont.dataUrl) {
+    if (!document.getElementById('customFontStyle')) {
+      const style = document.createElement('style');
+      style.id = 'customFontStyle';
+      style.textContent = `@font-face { font-family: '${C.customFont.name}'; src: url('${C.customFont.dataUrl}'); }`;
+      document.head.appendChild(style);
+    }
+  }
+  const fontMap={'Press Start 2P':"'Press Start 2P',monospace",'Fira Code':"'Fira Code',monospace",'Russo One':"'Russo One',sans-serif",'Unbounded':"'Unbounded',sans-serif",'Comfortaa':"'Comfortaa',cursive",'Raleway':"'Raleway',sans-serif",'Nunito':"'Nunito',sans-serif",'Inter':"'Inter',sans-serif",'Minecraft':"'Minecraft',monospace"};
+  r.style.setProperty('--font', fontMap[C.font] || (C.customFont && C.font === C.customFont.name ? `'${C.customFont.name}',sans-serif` : "'Inter',sans-serif"));
   document.body.style.fontSize = C.fontSize+'px';
   document.body.className = C.font==='Press Start 2P'?'font-ps2':C.font==='Fira Code'?'font-fira':'';
   // tabs

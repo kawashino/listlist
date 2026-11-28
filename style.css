@@ -596,3 +596,7 @@ body {
 @import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
 body, .item, .chips, .toast, .empty, .hover-card { font-family: var(--font), 'Noto Color Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; }
 
+
+/* Minecraft font */
+@import url('https://fonts.googleapis.com/css2?family=Minecraft&display=swap');
+
