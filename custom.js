@@ -114,20 +114,21 @@ function haptic(type) { if (navigator.vibrate) { const patterns = { light: 10, m
 function toggleConstructor() {
   C.constructorMode = !C.constructorMode;
   saveCustom();
-  if (C.constructorMode) {
-    switchCpTab('constructor');
-    renderConstructor();
+  const panel = document.getElementById('constructorPanel');
+  const dim = document.getElementById('constructorDim');
+  if (panel) {
+    panel.style.display = C.constructorMode ? 'flex' : 'none';
+    panel.classList.toggle('open', C.constructorMode);
+    if (C.constructorMode) renderConstructor();
   }
-  // Also open the custom panel if closed
-  const cp = document.getElementById('customPanel');
-  if (cp && !cp.classList.contains('open')) toggleCustom();
+  if (dim) dim.style.display = C.constructorMode ? 'block' : 'none';
 }
 
 function renderConstructor() {
   const panel = document.getElementById('constructorContent');
   if (!panel) return;
 function renderConstructor() {
-  const panel = document.getElementById('constructorContent');
+  const panel = document.getElementById('constructorPanel');
   if (!panel) return;
   const presets = Object.keys(PRESETS).map(n => `<button class="upload-btn" onclick="applyPreset('${n}')" style="margin:4px">${n}</button>`).join('');
   const userPresets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
