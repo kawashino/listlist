@@ -42,8 +42,13 @@ function renderList(){
       <div class="check" onclick="toggleDone('${i.id}')">${st==='done'?(ic.check?`<img src="${ic.check}">`:'✓'):''}</div>
       <div class="item-body"><div class="item-title" style="cursor:pointer" onclick="openInfo('${i.id}')">${esc(i.title)}</div>
         ${i.note?`<div class="item-meta">${esc(i.note)}</div>`:''}
-        <div class="chips"><span class="stb" onclick="cycleStatus('${i.id}')">${ST[st]}</span><span class="sep"> \ </span><span class="stb" onclick="toggleWant('${i.id}')">${w.length?'💗 '+w.map(esc).join(', '):'🤍 хочу'}</span>${i.added_by?`<span class="sep"> \ </span><span>+${esc(i.added_by)}</span>`:''}${i.total?`<span class="sep"> \ </span>${prog}`:''}${i.franchise?`<span class="sep"> \ </span><span class="tg" style="cursor:pointer" data-f="${esc(i.franchise)}" onclick="setFr(this.dataset.f)">🔗 ${esc(i.franchise)} ${frProg(i.franchise)}</span>`:''}${gs||tags?`<span class="sep"> \ </span><span class="tg-group">${gs}${gs&&tags?'<span class="tg-sep"></span>':''}${tags}</span>`:''}${rs?`<span class="sep"> \ </span><span class="rt">⭐ ${rs}</span>`:''}${i.coll?`<span class="sep"> \ </span><span class="tg">📁 ${esc(i.coll)}</span>`:''}</div>
-        ${gs||tags?`<div class="chips">${gs}${gs&&tags?'<span class="tg-sep"></span>':''}${tags}</div>`:''}
+        <div class="chips-row"><span class="stb" onclick="cycleStatus('${i.id}')">${ST[st]}</span></div>
+        <div class="chips-row"><span class="stb" onclick="toggleWant('${i.id}')">${w.length?'💗 '+w.map(esc).join(', '):'🤍 хочу'}</span>${i.added_by?` <span class="meta-sep">·</span> <span>+${esc(i.added_by)}</span>`:''}</div>
+        ${i.total?`<div class="chips-row">${prog}</div>`:''}
+        ${i.franchise?`<div class="chips-row"><span class="tg" style="cursor:pointer" data-f="${esc(i.franchise)}" onclick="setFr(this.dataset.f)">🔗 ${esc(i.franchise)} ${frProg(i.franchise)}</span></div>`:''}
+        ${rs?`<div class="chips-row"><span class="rt">⭐ ${rs}</span></div>`:''}
+        ${i.coll?`<div class="chips-row"><span class="tg">📁 ${esc(i.coll)}</span></div>`:''}
+        ${gs||tags?`<div class="chips-row chips-genres">${gs} ${gs&&tags?' ':''}${tags}</div>`:''}
         ${i.link?`<a href="${esc(i.link)}" target="_blank" style="font-size:11px;color:var(--accent2);text-decoration:none">🔗 Открыть</a>`:''}
       </div>
       <div class="item-actions"><button class="btn-icon" onclick="editItem('${i.id}')" title="Редактировать карточку">${ic.edit?`<img src="${ic.edit}">`:'✏️'}</button><button class="btn-icon del" onclick="deleteItem('${i.id}')" title="Удалить карточку">${ic.del?`<img src="${ic.del}">`:'🗑️'}</button></div></div>`;
