@@ -73,6 +73,39 @@ function applyPreset(name) {
   saveCustom(); applyCustom(); syncControls(); if (anyRgbOn()) startRgb(); else stopRgb();
   toast('Применён шаблон: ' + name);
 }
+function exportPreset() {
+  const name = (document.getElementById('presetName')?.value || 'preset').trim();
+  const { bg, icons, customCats, rgb, ...p } = C;
+  const data = { ...p, ui: { ...C.ui }, rgb: { ...C.rgb }, name, ts: Date.now() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name + '.json';
+  a.click(); URL.revokeObjectURL(url);
+  toast('Пресет экспортирован');
+}
+
+function importPreset(inp) {
+  const f = inp.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      const { ui, rgb, ...rest } = data;
+      Object.assign(C, rest);
+      if (ui) C.ui = { ...C.ui, ...ui };
+      if (rgb) C.rgb = { ...C.rgb, ...rgb };
+      saveCustom(); applyCustom(); syncControls();
+      if (anyRgbOn()) startRgb(); else stopRgb();
+      toast('Пресет импортирован: ' + (data.name || f.name));
+      renderConstructor();
+    } catch (err) {
+      toast('Ошибка импорта: ' + err.message);
+    }
+  };
+  reader.readAsText(f);
+}
 function toggleConstructor() {
   C.constructorMode = !C.constructorMode;
   saveCustom();
@@ -251,7 +284,9 @@ function showConstructorPreview() {
     <div class="cs"><div class="cs-title">Шаблоны</div><div style="display:flex;flex-wrap:wrap;gap:4px">${presets}</div></div>
     <div class="sep"></div>
     <div class="cs"><div class="cs-title">Свой пресет</div>
-      <div class="cr"><input id="presetName" class="cp-select" placeholder="Название пресета"><button class="upload-btn" onclick="savePreset()">💾 Сохранить текущее</button></div>
+      <div class="cr"><input id="presetName" class="cp-select" placeholder="Название пресета"><button class="upload-btn" onclick="savePresetToCloud()">💾 Сохранить текущее</button></div>
+      <div style="margin-top:8px"><button class="upload-btn" onclick="loadPresetsFromCloud()">☁️ Загрузить из облака</button></div>
+      <div style="margin-top:8px"><button class="upload-btn" onclick="exportPreset()">⬇️ Экспорт JSON</button><label class="upload-btn" style="margin-left:4px;cursor:pointer">⬆️ Импорт JSON<input type="file" accept=".json" onchange="importPreset(this)" style="display:none"></label></div>
       <div id="userPresets" style="margin-top:8px"></div>
     </div>
     <div class="sep"></div>
@@ -285,6 +320,40 @@ function renderUserPresets() {
   el.innerHTML = Object.keys(presets).map(n => `<button class="upload-btn" onclick="applyUserPreset('${n}')" style="margin:4px">${n} <span onclick="event.stopPropagation();deleteUserPreset('${n}')" style="cursor:pointer;margin-left:4px">✕</span></button>`).join('') || '<small style="color:var(--text3)">Нет сохранённых пресетов</small>';
 }
 
+async function savePresetToCloud() {
+  const name = (document.getElementById('presetName')?.value || '').trim();
+  if (!name) { toast('Введи название пресета'); return; }
+  const presets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
+  const { bg, icons, customCats, rgb, ...p } = C;
+  const presetData = { ...p, ui: { ...C.ui }, rgb: { ...C.rgb }, name, ts: Date.now() };
+  presets[name] = presetData;
+  localStorage.setItem('wl_user_presets', JSON.stringify(presets));
+  // Also save to Supabase
+  try {
+    await sbFetch('/settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ id: 'preset_' + ME + '_' + name, data: presetData, updated_at: Date.now() }) });
+    toast('Пресет «' + name + '» сохранён (локально + облако)');
+  } catch (e) {
+    toast('Пресет сохранён локально (облако недоступно)');
+  }
+  renderUserPresets();
+}
+
+async function loadPresetsFromCloud() {
+  try {
+    const rows = await sbFetch('/settings?id=like.preset_' + encodeURIComponent(ME) + '_*');
+    if (rows && rows.length) {
+      const presets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
+      rows.forEach(r => {
+        if (r.data && r.data.name) presets[r.data.name] = r.data;
+      });
+      localStorage.setItem('wl_user_presets', JSON.stringify(presets));
+      renderUserPresets();
+      toast('Загружено пресетов из облака: ' + rows.length);
+    }
+  } catch (e) {
+    toast('Не удалось загрузить пресеты из облака');
+  }
+}
 function savePreset() {
   const name = (document.getElementById('presetName')?.value || '').trim();
   if (!name) { toast('Введи название пресета'); return; }
