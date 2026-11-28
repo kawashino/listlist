@@ -228,7 +228,19 @@ function renderConstructor() {
       <div class="rr"><span class="cl">Вибрация</span><label class="toggle"><input type="checkbox" ${C.ui?.vib?'checked':''} onchange="setU('vib',this.checked)"><span class="tslider"></span></label></div>
     </div>
     <div class="sep"></div>
-    <div class="btn-row"><button class="btn btn-secondary" onclick="switchCpTab('bg')">← Назад к настройкам</button></div>`;
+    <div class="cs"><div class="cs-title">Расширенные настройки</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">
+        <button class="upload-btn" onclick="switchCpTab('bg');document.querySelector('.cp-tabs').style.display='flex'">🖼 Фон</button>
+        <button class="upload-btn" onclick="switchCpTab('cards');document.querySelector('.cp-tabs').style.display='flex'">🃏 Карточки</button>
+        <button class="upload-btn" onclick="switchCpTab('rgb');document.querySelector('.cp-tabs').style.display='flex'">🌈 RGB</button>
+        <button class="upload-btn" onclick="switchCpTab('ui');document.querySelector('.cp-tabs').style.display='flex'">🖥 UI</button>
+        <button class="upload-btn" onclick="switchCpTab('icons');document.querySelector('.cp-tabs').style.display='flex'">🖼 Иконки</button>
+        <button class="upload-btn" onclick="switchCpTab('cats');document.querySelector('.cp-tabs').style.display='flex'">📂 Категории</button>
+      </div>
+      <div style="margin-top:8px"><button class="upload-btn" onclick="document.querySelector('.cp-tabs').style.display='none';switchCpTab('constructor')">← Вернуться в конструктор</button></div>
+    </div>
+    <div class="sep"></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="toggleCustom()">Закрыть</button></div>`;
   renderUserPresets();
 }
 
