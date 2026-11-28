@@ -88,6 +88,136 @@ function toggleConstructor() {
 function renderConstructor() {
   const panel = document.getElementById('constructorContent');
   if (!panel) return;
+function renderConstructor() {
+  const panel = document.getElementById('constructorContent');
+  if (!panel) return;
+  const presets = Object.keys(PRESETS).map(n => `<button class="upload-btn" onclick="applyPreset('${n}')" style="margin:4px">${n}</button>`).join('');
+  const userPresets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
+  const userPresetBtns = Object.keys(userPresets).map(n => `<button class="upload-btn" onclick="applyUserPreset('${n}')" style="margin:4px">${n} <span onclick="event.stopPropagation();deleteUserPreset('${n}')" style="cursor:pointer;margin-left:4px">✕</span></button>`).join('') || '<small style="color:var(--text3)">Нет сохранённых пресетов</small>';
+
+  // Block system
+  const blocks = C.ui?.blocks || ['header', 'tabs', 'toolbar', 'cards', 'footer'];
+  const blockLabels = { header: 'Шапка', tabs: 'Табы', toolbar: 'Панель инструментов', cards: 'Карточки', footer: 'Футер', sidebar: 'Боковая панель', search: 'Поиск', fab: 'FAB-кнопка' };
+  const blockVariants = {
+    header: ['Полная', 'Минимал', 'Скрытая', 'Прозрачная'],
+    tabs: ['Горизонтальные', 'Боковая панель', 'Dropdown', 'Скрытые'],
+    toolbar: ['Полная', 'Компактная', 'Скрытая'],
+    cards: ['Классический', 'Галерея', 'Компактный', 'Таблица', 'Минимал', 'Постер-фон', 'Плитка'],
+    footer: ['Статистика', 'Минимал', 'Скрытый'],
+    sidebar: ['Фильтры', 'Статистика', 'Инструменты', 'Скрытая'],
+    search: ['В шапке', 'Плавающий', 'Скрытый'],
+    fab: ['Вкл', 'Выкл'],
+  };
+
+  const blockListHtml = blocks.map((b, i) => `
+    <div class="constructor-block" draggable="true" data-block="${b}" data-idx="${i}"
+         ondragstart="dragStart(event,${i})" ondragover="dragOver(event)" ondrop="dragDrop(event,${i})" ondragend="dragEnd(event)"
+         style="display:flex;align-items:center;gap:8px;padding:8px;margin:4px 0;background:var(--bg2);border-radius:8px;cursor:grab;border:1px solid var(--border-color)">
+      <span style="cursor:grab">☰</span>
+      <span style="flex:1;font-weight:500">${blockLabels[b] || b}</span>
+      <select class="cp-select" style="width:140px" onchange="setBlockVariant('${b}',this.value)">
+        ${(blockVariants[b] || []).map(v => `<option ${ (C.ui?.blockVariants?.[b] || blockVariants[b][0]) === v ? 'selected' : ''}>${v}</option>`).join('')}
+      </select>
+      <button class="reset-sm" onclick="removeBlock('${b}')" title="Убрать блок">✕</button>
+    </div>`).join('');
+
+  const availableBlocks = Object.keys(blockLabels).filter(b => !blocks.includes(b));
+  const addBlockHtml = availableBlocks.length ? `
+    <div style="margin-top:8px">
+      <select class="cp-select" id="addBlockSelect">${availableBlocks.map(b => `<option value="${b}">${blockLabels[b]}</option>`).join('')}</select>
+      <button class="upload-btn" onclick="addBlock()" style="margin-left:4px">+ Добавить</button>
+    </div>` : '<small style="color:var(--text3)">Все блоки добавлены</small>';
+
+  panel.innerHTML = `
+    <div class="modal-title">🎨 Конструктор</div>
+    <div class="cs"><div class="cs-title">Шаблоны</div><div style="display:flex;flex-wrap:wrap;gap:4px">${presets}</div></div>
+    <div class="sep"></div>
+    <div class="cs"><div class="cs-title">Мои пресеты</div>
+      <div class="cr"><input id="presetName" class="cp-select" placeholder="Название пресета"><button class="upload-btn" onclick="savePreset()">💾 Сохранить текущее</button></div>
+      <div style="margin-top:8px">${userPresetBtns}</div>
+    </div>
+    <div class="sep"></div>
+    <div class="cs"><div class="cs-title">Блоки (перетащи для изменения порядка)</div>
+      <div id="blockList">${blockListHtml}</div>
+      ${addBlockHtml}
+      <div style="margin-top:8px"><button class="upload-btn" onclick="showConstructorPreview()">👁 Показать превью</button></div>
+      <div id="constructorPreview" style="display:none;margin-top:12px;border:1px solid var(--border-color);border-radius:8px;overflow:hidden;transform:scale(0.5);transform-origin:top left;width:200%;height:400px;background:var(--bg)"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="cs"><div class="cs-title">Шрифт</div>
+      <select class="cp-select" onchange="setCustomFont(this.value)" style="width:100%">
+        <option value="">Системный</option>
+        <option value="Inter">Inter</option>
+        <option value="Roboto">Roboto</option>
+        <option value="Montserrat">Montserrat</option>
+        <option value="Playfair Display">Playfair Display</option>
+        <option value="Fira Code">Fira Code</option>
+        <option value="Russo One">Russo One</option>
+        <option value="Unbounded">Unbounded</option>
+        <option value="Comfortaa">Comfortaa</option>
+        <option value="Raleway">Raleway</option>
+        <option value="Nunito">Nunito</option>
+        <option value="Press Start 2P">Press Start 2P</option>
+        <option value="Minecraft">Minecraft</option>
+        ${C.customFont ? `<option value="${C.customFont.name}" selected>${C.customFont.name}</option>` : ''}
+      </select>
+      <div style="margin-top:8px"><input type="file" accept=".woff,.woff2,.ttf,.otf" onchange="loadCustomFont(this)"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="switchCpTab('bg')">← Назад к настройкам</button></div>`;
+  renderUserPresets();
+}
+
+// Drag & drop for blocks
+let dragIdx = null;
+function dragStart(e, idx) { dragIdx = idx; e.dataTransfer.effectAllowed = 'move'; }
+function dragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+function dragDrop(e, idx) {
+  e.preventDefault();
+  if (dragIdx === null || dragIdx === idx) return;
+  const blocks = [...(C.ui?.blocks || ['header','tabs','toolbar','cards','footer'])];
+  const [moved] = blocks.splice(dragIdx, 1);
+  blocks.splice(idx, 0, moved);
+  if (!C.ui) C.ui = {};
+  C.ui.blocks = blocks;
+  saveCustom();
+  renderConstructor();
+}
+function dragEnd(e) { dragIdx = null; }
+
+function addBlock() {
+  const sel = document.getElementById('addBlockSelect');
+  if (!sel) return;
+  const b = sel.value;
+  if (!C.ui) C.ui = {};
+  if (!C.ui.blocks) C.ui.blocks = ['header','tabs','toolbar','cards','footer'];
+  if (!C.ui.blocks.includes(b)) C.ui.blocks.push(b);
+  saveCustom();
+  renderConstructor();
+}
+
+function removeBlock(b) {
+  if (!C.ui?.blocks) return;
+  C.ui.blocks = C.ui.blocks.filter(x => x !== b);
+  saveCustom();
+  renderConstructor();
+}
+
+function setBlockVariant(block, variant) {
+  if (!C.ui) C.ui = {};
+  if (!C.ui.blockVariants) C.ui.blockVariants = {};
+  C.ui.blockVariants[block] = variant;
+  saveCustom();
+}
+
+function showConstructorPreview() {
+  const preview = document.getElementById('constructorPreview');
+  if (!preview) return;
+  preview.style.display = preview.style.display === 'none' ? 'block' : 'none';
+  if (preview.style.display === 'block') {
+    preview.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text3)">Превью (в разработке)</div>';
+  }
+}
   const presets = Object.keys(PRESETS).map(n => `<button class="upload-btn" onclick="applyPreset('${n}')" style="margin:4px">${n}</button>`).join('');
   panel.innerHTML = `
     <div class="modal-title">🎨 Конструктор</div>
