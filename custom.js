@@ -117,7 +117,6 @@ function toggleConstructor() {
   const panel = document.getElementById('constructorPanel');
   const dim = document.getElementById('constructorDim');
   if (panel) {
-    panel.style.display = C.constructorMode ? 'flex' : 'none';
     panel.classList.toggle('open', C.constructorMode);
     if (C.constructorMode) renderConstructor();
   }
@@ -165,7 +164,11 @@ function renderConstructor() {
     </div>` : '<small style="color:var(--text3)">Все блоки добавлены</small>';
 
   panel.innerHTML = `
-    <div class="modal-title">🎨 Конструктор</div>
+    <div class="cp-header">
+      <h3>🎨 Конструктор</h3>
+      <button class="icon-btn" onclick="toggleConstructor()">✕</button>
+    </div>
+    <div class="cp-body">
     <div class="cs"><div class="cs-title">Шаблоны</div><div style="display:flex;flex-wrap:wrap;gap:4px">${presets}</div></div>
     <div class="sep"></div>
     <div class="cs"><div class="cs-title">Мои пресеты</div>
@@ -238,7 +241,8 @@ function renderConstructor() {
       <div style="margin-top:8px"><button class="upload-btn" onclick="document.querySelector('.cp-tabs').style.display='none';switchCpTab('constructor')">← Вернуться в конструктор</button></div>
     </div>
     <div class="sep"></div>
-    <div class="btn-row"><button class="btn btn-secondary" onclick="toggleCustom()">Закрыть</button></div>`;
+    <div class="btn-row"><button class="btn btn-secondary" onclick="toggleConstructor()">Закрыть</button></div>
+    </div>`;
   renderUserPresets();
 }
 

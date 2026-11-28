@@ -43,6 +43,7 @@
             <span id="syncLabel" class="sync-label" style="cursor:pointer" onclick="alert(window.__errs&&__errs.length?__errs.join('\n'):'JS-ошибок нет')">подключение...</span>
           </div>
           <button class="icon-btn" onclick="toggleCustom()" title="Кастомизация">🎨</button>
+          <button class="icon-btn" onclick="toggleConstructor()" title="Конструктор">🔧</button>
           <button class="icon-btn" onclick="resetSettings()" title="Перезагрузить">⚙️</button>
         </div>
       </div>
@@ -292,7 +293,7 @@
 <!-- MODAL -->
 <!-- CONSTRUCTOR PANEL -->
 <div class="panel-dim" id="constructorDim" onclick="toggleConstructor()" style="display:none"></div>
-<div class="custom-panel" id="constructorPanel" style="display:none"></div>
+<div class="custom-panel" id="constructorPanel"></div>
 
 <div class="overlay" id="overlay" onclick="maybeClose(event)">
   <div class="modal">
