@@ -32,7 +32,7 @@ function renderList(){
 
   list.innerHTML=arr.map(i=>{
     const st=sOf(i),rs=Object.entries(i.ratings||{}).filter(([,v])=>v>0).map(([k,v])=>esc(k)+' '+v).join(' · ');
-    const prog=(EP.includes(i.cat)&&i.total)?`<span>${i.cat==='manga'?'гл. ':'S'+(i.season||1)+' · '}${i.episode||0}/${i.total}${st!=='done'?`<button class="pp" onclick="bump('${i.id}')" title="Отметить следующую серию/главу">+1</button>`:''}</span>`:'';
+    const prog=(EP.includes(i.cat)&&i.total)?`<span>${i.cat==='manga'?'гл. ':''}${i.episode||0}/${i.total}${st!=='done'?`<button class="pp" onclick="bump('${i.id}')" title="Отметить следующую серию/главу">+1</button>`:''}</span>`:'';
     const tags=(i.tags||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span class="tg">${esc(t)}</span>`).join('');
     const gs=genresOf(i).slice(0,4).map(t=>`<span class="tg">${esc(t)}</span>`).join('');
     const w=Object.keys(i.wants||{});
