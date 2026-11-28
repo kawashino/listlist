@@ -591,3 +591,8 @@ body {
 .chips-genres { display: flex; flex-wrap: wrap; gap: 4px; }
 .meta-sep { color: var(--text3); margin: 0 4px; }
 
+
+/* Noto Color Emoji ??? ????????????? ?????? */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
+body, .item, .chips, .toast, .empty, .hover-card { font-family: var(--font), 'Noto Color Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; }
+
