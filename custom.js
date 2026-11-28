@@ -231,14 +231,14 @@ function renderConstructor() {
     <div class="sep"></div>
     <div class="cs"><div class="cs-title">Расширенные настройки</div>
       <div style="display:flex;flex-wrap:wrap;gap:4px">
-        <button class="upload-btn" onclick="switchCpTab('bg');document.querySelector('.cp-tabs').style.display='flex'">🖼 Фон</button>
-        <button class="upload-btn" onclick="switchCpTab('cards');document.querySelector('.cp-tabs').style.display='flex'">🃏 Карточки</button>
-        <button class="upload-btn" onclick="switchCpTab('rgb');document.querySelector('.cp-tabs').style.display='flex'">🌈 RGB</button>
-        <button class="upload-btn" onclick="switchCpTab('ui');document.querySelector('.cp-tabs').style.display='flex'">🖥 UI</button>
-        <button class="upload-btn" onclick="switchCpTab('icons');document.querySelector('.cp-tabs').style.display='flex'">🖼 Иконки</button>
-        <button class="upload-btn" onclick="switchCpTab('cats');document.querySelector('.cp-tabs').style.display='flex'">📂 Категории</button>
+        <button class="upload-btn" onclick="toggleConstructor();toggleCustom();switchCpTab('bg')">🖼 Фон</button>
+        <button class="upload-btn" onclick="toggleConstructor();toggleCustom();switchCpTab('cards')">🃏 Карточки</button>
+        <button class="upload-btn" onclick="toggleConstructor();toggleCustom();switchCpTab('rgb')">🌈 RGB</button>
+        <button class="upload-btn" onclick="toggleConstructor();toggleCustom();switchCpTab('ui')">🖥 UI</button>
+        <button class="upload-btn" onclick="toggleConstructor();toggleCustom();switchCpTab('icons')">🖼 Иконки</button>
+        <button class="upload-btn" onclick="toggleConstructor();toggleCustom();switchCpTab('cats')">📂 Категории</button>
       </div>
-      <div style="margin-top:8px"><button class="upload-btn" onclick="document.querySelector('.cp-tabs').style.display='none';switchCpTab('constructor')">← Вернуться в конструктор</button></div>
+      <div style="margin-top:8px"><button class="upload-btn" onclick="toggleCustom();toggleConstructor()">← Вернуться в конструктор</button></div>
     </div>
     <div class="sep"></div>
     <div class="btn-row"><button class="btn btn-secondary" onclick="toggleConstructor()">Закрыть</button></div>
