@@ -76,18 +76,17 @@ function applyPreset(name) {
 function toggleConstructor() {
   C.constructorMode = !C.constructorMode;
   saveCustom();
-  const panel = document.getElementById('constructorPanel');
-  const dim = document.getElementById('constructorDim');
-  if (panel) {
-    panel.style.display = C.constructorMode ? 'flex' : 'none';
-    panel.classList.toggle('open', C.constructorMode);
+  if (C.constructorMode) {
+    switchCpTab('constructor');
+    renderConstructor();
   }
-  if (dim) dim.style.display = C.constructorMode ? 'block' : 'none';
-  if (C.constructorMode) renderConstructor();
+  // Also open the custom panel if closed
+  const cp = document.getElementById('customPanel');
+  if (cp && !cp.classList.contains('open')) toggleCustom();
 }
 
 function renderConstructor() {
-  const panel = document.getElementById('constructorPanel');
+  const panel = document.getElementById('constructorContent');
   if (!panel) return;
   const presets = Object.keys(PRESETS).map(n => `<button class="upload-btn" onclick="applyPreset('${n}')" style="margin:4px">${n}</button>`).join('');
   panel.innerHTML = `
@@ -436,5 +435,6 @@ function removeBg(){ C.bg=null; saveCustom(); applyBg(); }
 function switchCpTab(name){
   document.querySelectorAll('.cp-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
   document.querySelectorAll('.cp-page').forEach(p=>p.classList.toggle('active',p.dataset.page===name));
+  if (name === 'constructor') renderConstructor();
 }
 function toggleCustom(){ emit('panelOpen'); document.getElementById('customPanel').classList.toggle('open'); document.getElementById('panelDim').classList.toggle('show'); }
