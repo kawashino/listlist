@@ -36,14 +36,14 @@ function renderList(){
     const tags=(i.tags||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span class="tg">${esc(t)}</span>`).join('');
     const gs=genresOf(i).slice(0,4).map(t=>`<span class="tg">${esc(t)}</span>`).join('');
     const w=Object.keys(i.wants||{});
-    return `<div class="item cat-${i.cat.replace(/^cat_/,'custom')} st-${st}${w.length>1?' both':''}${SEL.has(i.id)?' sel':''}" data-id="${i.id}" data-title="${esc(i.title)}" tabindex="0" role="button" aria-label="${esc(i.title)}">
+    return `<div class="item cat-${i.cat.replace(/^cat_/,'custom')} st-${st}${w.length>1?' both':''}${SEL.has(i.id)?' sel':''} card-${U().cardVariant||'classic'}" data-id="${i.id}" data-title="${esc(i.title)}" tabindex="0" role="button" aria-label="${esc(i.title)}">
       <label class="tsel" onclick="event.stopPropagation()" title="Выбрать"><input type="checkbox" ${SEL.has(i.id)?'checked':''} onchange="toggleSel('${i.id}')"></label>
       ${i.poster?`<img class="poster" loading="lazy" src="${esc(i.poster)}" alt="${esc(i.title)}" onerror="this.remove()">`:''}
       <div class="check" onclick="toggleDone('${i.id}')">${st==='done'?(ic.check?`<img src="${ic.check}">`:'✓'):''}</div>
       <div class="item-body"><div class="item-title" style="cursor:pointer" onclick="openInfo('${i.id}')">${esc(i.title)}</div>
         ${i.note?`<div class="item-meta">${esc(i.note)}</div>`:''}
         <div class="chips-row"><span class="stb" onclick="cycleStatus('${i.id}')">${ST[st]}</span></div>
-        <div class="chips-row"><span class="stb" onclick="toggleWant('${i.id}')">${w.length?'💗 '+w.map(esc).join(', '):'🤍 хочу'}</span>${i.added_by?` <span class="meta-sep">·</span> <span>+${esc(i.added_by)}</span>`:''}</div>
+        <div class="chips-row"><span class="stb" onclick="toggleWant('${i.id}')">${w.length?'💗 '+w.map(esc).join(', '):'🤍 хочу'}</span></div>
         ${i.total?`<div class="chips-row">${prog}</div>`:''}
         ${i.franchise?`<div class="chips-row"><span class="tg" style="cursor:pointer" data-f="${esc(i.franchise)}" onclick="setFr(this.dataset.f)">🔗 ${esc(i.franchise)} ${frProg(i.franchise)}</span></div>`:''}
         ${rs?`<div class="chips-row"><span class="rt">⭐ ${rs}</span></div>`:''}

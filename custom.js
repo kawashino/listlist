@@ -137,6 +137,18 @@ function renderConstructor() {
       <div style="margin-top:8px">${userPresetBtns}</div>
     </div>
     <div class="sep"></div>
+    <div class="cs"><div class="cs-title">Вариант карточки</div>
+      <select class="cp-select" onchange="setU('cardVariant',this.value)" style="width:100%">
+        <option value="classic" ${U().cardVariant==='classic'?'selected':''}>Классический</option>
+        <option value="gal" ${U().cardVariant==='gal'?'selected':''}>Галерея</option>
+        <option value="cmp" ${U().cardVariant==='cmp'?'selected':''}>Компактный</option>
+        <option value="table" ${U().cardVariant==='table'?'selected':''}>Таблица</option>
+        <option value="min" ${U().cardVariant==='min'?'selected':''}>Минимал</option>
+        <option value="bg" ${U().cardVariant==='bg'?'selected':''}>Постер-фон</option>
+        <option value="tile" ${U().cardVariant==='tile'?'selected':''}>Плитка</option>
+      </select>
+    </div>
+    <div class="sep"></div>
     <div class="cs"><div class="cs-title">Блоки (перетащи для изменения порядка)</div>
       <div id="blockList">${blockListHtml}</div>
       ${addBlockHtml}
@@ -213,9 +225,24 @@ function setBlockVariant(block, variant) {
 function showConstructorPreview() {
   const preview = document.getElementById('constructorPreview');
   if (!preview) return;
-  preview.style.display = preview.style.display === 'none' ? 'block' : 'none';
-  if (preview.style.display === 'block') {
-    preview.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text3)">Превью (в разработке)</div>';
+  if (preview.style.display === 'none' || !preview.style.display) {
+    preview.style.display = 'block';
+    preview.style.transform = 'scale(0.4)';
+    preview.style.transformOrigin = 'top left';
+    preview.style.width = '250%';
+    preview.style.height = '600px';
+    preview.style.overflow = 'hidden';
+    preview.style.border = '1px solid var(--border-color)';
+    preview.style.borderRadius = '8px';
+    preview.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text3)">Превью загружается...</div>';
+    setTimeout(() => {
+      const list = document.getElementById('list');
+      if (list) {
+        preview.innerHTML = list.outerHTML;
+      }
+    }, 100);
+  } else {
+    preview.style.display = 'none';
   }
 }
   const presets = Object.keys(PRESETS).map(n => `<button class="upload-btn" onclick="applyPreset('${n}')" style="margin:4px">${n}</button>`).join('');
