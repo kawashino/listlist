@@ -48,12 +48,38 @@ function showTrl(){$('trl').innerHTML=`<iframe src="${esc(items[infoId].info.tra
 function drawInfoMain(){
   const i=items[infoId],f=i.info||{},rc=i.reacts||{},pic=i.poster||f.poster;
   const gs=genresOf(i);
-  $('infoBody').innerHTML=`<div class="info-main"><div class="info-poster">${pic?`<img class="poster" style="width:90px;height:128px" src="${esc(pic)}" onerror="this.remove()">`:''}</div><div class="info-body"><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0">${esc(i.title)}</h3><button class="upload-btn" onclick="refreshItemInfo('${i.id}')" title="Обновить постер, описание, жанры, франшизу">🔄</button></div><div class="chips">${f.year?`<span>${esc(f.year)}</span>`:''}${gs.map(g=>`<span class="tg">${esc(g)}</span>`).join('')}${f.score?`<span class="rt">⭐ ${esc(f.score)}</span>`:''}</div></div></div>
-  ${f.desc?`<p class="info-desc" style="font-size:13px;color:var(--text2);line-height:1.5;max-height:140px;overflow:auto">${esc(f.desc)}</p>`:(f.ts?'':'<p style="color:var(--text3)">Загружаю описание…</p>')}
-  ${f.trailer?`<div id="trl"><button class="upload-btn" onclick="showTrl()" title="Показать трейлер">▶️ Трейлер</button></div>`:''}
-  <div class="chips">${['👍','😂','😱','😢','🔥'].map(e=>{const n=rc[e]||[];return `<span class="stb" style="${n.includes(ME)?'outline:1px solid var(--accent)':''}" onclick="react('${i.id}','${e}')">${e} ${n.length||''}</span>`;}).join('')}</div>
-  <div style="margin:10px 0">${(i.comments||[]).map(c=>`<div style="font-size:12px;margin:4px 0"><b>${esc(c.by)}:</b> ${esc(c.text)}</div>`).join('')}</div>
-  <div class="cr"><input id="cmt" class="cp-select" placeholder="Комментарий…" onkeydown="if(event.key==='Enter')addCmt()"><button class="upload-btn" onclick="addCmt()" title="Отправить комментарий">➤</button></div>`;
+  $('infoBody').innerHTML=`<div class="info-tabs">
+    <button class="active" onclick="switchInfoTab('info')">Инфо</button>
+    <button onclick="switchInfoTab('episodes')">Серии</button>
+    <button onclick="switchInfoTab('comments')">Комментарии</button>
+    <button onclick="switchInfoTab('history')">История</button>
+  </div>
+  <div class="info-tab-content active" id="tab-info">
+    <div class="info-main"><div class="info-poster">${pic?`<img class="poster" style="width:90px;height:128px" src="${esc(pic)}" onerror="this.remove()" onclick="openLightbox('${esc(pic)}')" style="cursor:zoom-in">`:''}</div><div class="info-body"><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0">${esc(i.title)}</h3><button class="upload-btn" onclick="refreshItemInfo('${i.id}')" title="Обновить постер, описание, жанры, франшизу">🔄</button></div><div class="chips">${f.year?`<span>${esc(f.year)}</span>`:''}${gs.map(g=>`<span class="tg">${esc(g)}</span>`).join('')}${f.score?`<span class="rt">⭐ ${esc(f.score)}</span>`:''}</div></div></div>
+    ${f.desc?`<p class="info-desc" style="font-size:13px;color:var(--text2);line-height:1.5;max-height:140px;overflow:auto">${esc(f.desc)}</p>`:(f.ts?'':'<p style="color:var(--text3)">Загружаю описание…</p>')}
+    ${f.trailer?`<div id="trl"><button class="upload-btn" onclick="showTrl()" title="Показать трейлер">▶️ Трейлер</button></div>`:''}
+    <div class="chips">${['👍','😂','😱','😢','🔥'].map(e=>{const n=rc[e]||[];return `<span class="stb" style="${n.includes(ME)?'outline:1px solid var(--accent)':''}" onclick="react('${i.id}','${e}')">${e} ${n.length||''}</span>`;}).join('')}</div>
+  </div>
+  <div class="info-tab-content" id="tab-episodes">
+    ${EP.includes(i.cat)?`<div class="cs-title" style="margin-top:12px">Сезон <button class="upload-btn" onclick="setSeason(-1)" title="Предыдущий сезон">◀</button> ${i.season||1} <button class="upload-btn" onclick="setSeason(1)" title="Следующий сезон">▶</button> · просмотрено ${(i.seen||{})[i.season||1]?.length||0}${i.total?'/'+i.total+', осталось '+Math.max(0,i.total-((i.seen||{})[i.season||1]?.length||0)):''}</div>`+(i.total?`<div class="eg">${Array.from({length:Math.min(i.total,300)},(_,k)=>`<b class="${(i.seen||{})[i.season||1]?.includes(k+1)?'on':''}" onclick="togEp(${k+1})">${k+1}</b>`).join('')}</div>`:'<small style="color:var(--text3)">Укажи «Всего серий» в форме редактирования</small>'):'<p style="color:var(--text3)">Этот тип контента не поддерживает серии</p>'}
+  </div>
+  <div class="info-tab-content" id="tab-comments">
+    <div style="margin:10px 0">${(i.comments||[]).map(c=>`<div style="font-size:12px;margin:4px 0"><b>${esc(c.by)}:</b> ${esc(c.text)}</div>`).join('')}</div>
+    <div class="cr"><input id="cmt" class="cp-select" placeholder="Комментарий…" onkeydown="if(event.key==='Enter')addCmt()"><button class="upload-btn" onclick="addCmt()" title="Отправить комментарий">➤</button></div>
+  </div>
+  <div class="info-tab-content" id="tab-history">
+    <div class="timeline">
+      <div class="timeline-item"><b>Добавлено</b> ${new Date(i.ts).toLocaleDateString('ru')}</div>
+      ${i.info?.upd?`<div class="timeline-item"><b>Данные обновлены</b> ${new Date(i.info.upd).toLocaleDateString('ru')}</div>`:''}
+      ${i.done?`<div class="timeline-item done"><b>Просмотрено</b></div>`:''}
+    </div>
+    ${i.franchise?`<div class="cs-title" style="margin-top:12px">🔗 Франшиза «${esc(i.franchise)}»</div><div class="franchise-mini">${Object.values(items).filter(x=>x.franchise===i.franchise).map(x=>`<div class="mini-card" onclick="openInfo('${x.id}')">${x.poster?`<img src="${esc(x.poster)}" onerror="this.remove()">`:''}<div class="title">${esc(x.title)}</div></div>`).join('')}</div>`:''}
+  </div>`;
+}
+
+function switchInfoTab(name) {
+  document.querySelectorAll('.info-tabs button').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(name === 'info' ? 'инфо' : name === 'episodes' ? 'серии' : name === 'comments' ? 'комментарии' : 'история')));
+  document.querySelectorAll('.info-tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + name));
 }
 
 function bars(o,max){return Object.entries(o).map(([k,v])=>`<div class="br"><span>${esc(k)}</span><div class="bw"><i style="width:${Math.max(3,v/max*100)}%"></i></div><b>${v}</b></div>`).join('');}
@@ -114,7 +140,7 @@ function infoEpisodesAndFear(){
 
 function infoArchiveButton(){const i=items[infoId];if(i)$('infoBody').insertAdjacentHTML('beforeend',`<div style="margin-top:12px"><button class="upload-btn" onclick="patch(infoId,{archived:!items[infoId].archived})" title="${i.archived?'Вернуть из архива':'Переместить в архив'}">📦 ${i.archived?'Вернуть из архива':'В архив'}</button></div>`);}
 
-function drawInfo(){drawInfoMain();infoPosterPicker();drawFranchise();drawGenresEdit();infoArchiveButton();applyPosterColor();if(document.body.classList.contains('split')&&!document.getElementById('infoClose')){const b=document.createElement('button');b.id='infoClose';b.className='btn-icon del';b.title='Закрыть карточку';b.textContent='✕';b.onclick=closeModal;b.style.position='absolute';b.style.top='10px';b.style.right='12px';b.style.zIndex='2';$('infoBody')?.parentElement?.insertAdjacentElement('beforebegin',b);}}
+function drawInfo(){drawInfoMain();applyPosterColor();if(document.body.classList.contains('split')&&!document.getElementById('infoClose')){const b=document.createElement('button');b.id='infoClose';b.className='btn-icon del';b.title='Закрыть карточку';b.textContent='✕';b.onclick=closeModal;b.style.position='absolute';b.style.top='10px';b.style.right='12px';b.style.zIndex='2';$('infoBody')?.parentElement?.insertAdjacentElement('beforebegin',b);}}
 
 /* Цвета из постера: средний яркий цвет обложки подкрашивает окно карточки. Работает, если сайт-источник картинки разрешает чтение пикселей. */
 function posterColor(url){

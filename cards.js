@@ -255,7 +255,7 @@ function updFr(){const s=$('frSel');if(!s)return;const fs=[...new Set(Object.val
   if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h;$('frList').innerHTML=fs.map(c=>`<option value="${esc(c)}">`).join('');}
   if(!fs.includes(curFr))curFr='all';s.value=curFr;s.style.display=fs.length?'':'none';}
 
-function bump(id){const i=items[id],S=i.season||1,seen={...(i.seen||{})},a=new Set(seen[S]||[]),n=(i.episode||0)+1;a.add(n);seen[S]=[...a].sort((x,y)=>x-y);patch(id,{episode:n,seen});beep();}
+function bump(id){const i=items[id],S=i.season||1,seen={...(i.seen||{})},a=new Set(seen[S]||[]),n=(i.episode||0)+1;a.add(n);seen[S]=[...a].sort((x,y)=>x-y);patch(id,{episode:n,seen});beep();if(typeof haptic==='function')haptic('medium');}
 
 
 function smartOk(i){

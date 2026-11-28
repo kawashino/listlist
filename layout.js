@@ -66,6 +66,19 @@ function applyUiLayout(){
   b.toggle('side',u.layout==='side');b.toggle('gal',u.view==='gal');b.toggle('cmp',u.view==='cmp');b.toggle('nop',!u.showPoster);b.toggle('non',!u.showNotes);
   b.toggle('nch',!u.showChips);b.toggle('chipsw',!!u.chipsWrap);b.toggle('acth',!!u.actHover);b.toggle('tools-open',u.tools==='show'||!!u.toolsOpen);
   b.toggle('split',u.split&&innerWidth>=1200);
+  // Header variants
+  b.remove('header-variant-minimal','header-variant-hidden','header-variant-transparent');
+  if(u.headerVariant==='minimal') b.add('header-variant-minimal');
+  if(u.headerVariant==='hidden') b.add('header-variant-hidden');
+  if(u.headerVariant==='transparent') b.add('header-variant-transparent');
+  // Tabs variants
+  b.remove('tabs-variant-side','tabs-variant-dropdown');
+  if(u.tabsVariant==='side') b.add('tabs-variant-side');
+  if(u.tabsVariant==='dropdown') b.add('tabs-variant-dropdown');
+  // Toolbar variants
+  b.remove('toolbar-variant-compact','toolbar-variant-hidden');
+  if(u.toolbarVariant==='compact') b.add('toolbar-variant-compact');
+  if(u.toolbarVariant==='hidden') b.add('toolbar-variant-hidden');
   const lg=document.querySelector('.logo > span:not(.logo-icon)');if(lg)lg.innerHTML=u.logo?esc(u.logo):'наш <span>список</span>';
   document.title=u.logo||'Наш список';const sy=document.querySelector('.sync-row');if(sy)sy.style.display=u.showSync?'':'none';
   placeSide();

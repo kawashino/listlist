@@ -187,6 +187,12 @@ function renderConstructor() {
       </select>
     </div>
     <div class="sep"></div>
+    <div class="cs"><div class="cs-title">Варианты блоков</div>
+      <div class="rr"><span class="cl">Шапка</span><select class="cp-select" onchange="setU('headerVariant',this.value)"><option value="full" ${U().headerVariant==='full'?'selected':''}>Полная</option><option value="minimal" ${U().headerVariant==='minimal'?'selected':''}>Минимал</option><option value="hidden" ${U().headerVariant==='hidden'?'selected':''}>Скрытая</option><option value="transparent" ${U().headerVariant==='transparent'?'selected':''}>Прозрачная</option></select></div>
+      <div class="rr"><span class="cl">Табы</span><select class="cp-select" onchange="setU('tabsVariant',this.value)"><option value="horizontal" ${U().tabsVariant==='horizontal'?'selected':''}>Горизонтальные</option><option value="side" ${U().tabsVariant==='side'?'selected':''}>Боковая панель</option><option value="dropdown" ${U().tabsVariant==='dropdown'?'selected':''}>Dropdown</option><option value="hidden" ${U().tabsVariant==='hidden'?'selected':''}>Скрытые</option></select></div>
+      <div class="rr"><span class="cl">Панель</span><select class="cp-select" onchange="setU('toolbarVariant',this.value)"><option value="full" ${U().toolbarVariant==='full'?'selected':''}>Полная</option><option value="compact" ${U().toolbarVariant==='compact'?'selected':''}>Компактная</option><option value="hidden" ${U().toolbarVariant==='hidden'?'selected':''}>Скрытая</option></select></div>
+    </div>
+    <div class="sep"></div>
     <div class="cs"><div class="cs-title">Блоки (перетащи для изменения порядка)</div>
       <div id="blockList">${blockListHtml}</div>
       ${addBlockHtml}
