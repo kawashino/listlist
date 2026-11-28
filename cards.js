@@ -3,6 +3,8 @@
 function renderList(){
   renderTabs();
   const list=$('list'),all=Object.values(items);
+  // Хлебные крошки
+  const bc=$('breadcrumbs'); if(bc) bc.innerHTML=`<span onclick="setTab('${currentTab}')">${getAllCats().find(c=>c.id===currentTab)?.name||currentTab}</span>${searchQuery?`<span class="sep">›</span><span>${esc(searchQuery)}</span>`:''}`;
   if (isLoading && all.length === 0) {
     list.innerHTML = Array(6).fill('<div class="sk"></div>').join('');
     return;
@@ -441,6 +443,13 @@ document.addEventListener('mouseout',e=>{
   if(el.contains(e.relatedTarget))return;
   clearTimeout(hoverT);hoverT=setTimeout(hideHover,160);
 });
-addEventListener('scroll',()=>{clearTimeout(hoverT);hideHover();},{passive:true});
+// Анимация при скролле
+if (typeof IntersectionObserver !== 'undefined') {
+  const scrollObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('scroll-animate'); scrollObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  // Observe after render
+  setTimeout(() => { document.querySelectorAll('.item:not(.scroll-animate)').forEach(el => scrollObs.observe(el)); }, 100);
+}
 addEventListener('resize',hideHover);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideHover();});

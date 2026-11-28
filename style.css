@@ -699,3 +699,18 @@ body.reading-mode .item-meta { font-size: 15px; line-height: 1.7; }
 .breadcrumbs span:hover { color: var(--accent); }
 .breadcrumbs .sep { margin: 0 2px; color: var(--text3); }
 
+
+/* ===== ??????? ?????? ===== */
+.breadcrumbs { display: flex; gap: 4px; font-size: 12px; color: var(--text3); margin-bottom: 8px; align-items: center; flex-wrap: wrap; }
+.breadcrumbs span { cursor: pointer; transition: color 0.2s; }
+.breadcrumbs span:hover { color: var(--accent); }
+.breadcrumbs .sep { margin: 0 2px; color: var(--text3); }
+/* ===== STICKY ????????? ????? ===== */
+.group-header { position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; font-weight: 600; border-bottom: 1px solid var(--border-color); margin-top: 8px; }
+/* ===== FLIP-???????? ===== */
+@keyframes flipIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.item.flip-animate { animation: flipIn 0.3s ease; }
+/* ===== ???????? ??? ??????? ===== */
+@keyframes scrollFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.item.scroll-animate { animation: scrollFadeIn 0.4s ease both; }
+
