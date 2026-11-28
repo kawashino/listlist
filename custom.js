@@ -127,9 +127,6 @@ function toggleConstructor() {
 function renderConstructor() {
   const panel = document.getElementById('constructorPanel');
   if (!panel) return;
-function renderConstructor() {
-  const panel = document.getElementById('constructorPanel');
-  if (!panel) return;
   const presets = Object.keys(PRESETS).map(n => `<button class="upload-btn" onclick="applyPreset('${n}')" style="margin:4px">${n}</button>`).join('');
   const userPresets = JSON.parse(localStorage.getItem('wl_user_presets') || '{}');
   const userPresetBtns = Object.keys(userPresets).map(n => `<button class="upload-btn" onclick="applyUserPreset('${n}')" style="margin:4px">${n} <span onclick="event.stopPropagation();deleteUserPreset('${n}')" style="cursor:pointer;margin-left:4px">✕</span></button>`).join('') || '<small style="color:var(--text3)">Нет сохранённых пресетов</small>';
@@ -309,40 +306,6 @@ function showConstructorPreview() {
   } else {
     preview.style.display = 'none';
   }
-}
-  const presets = Object.keys(PRESETS).map(n => `<button class="upload-btn" onclick="applyPreset('${n}')" style="margin:4px">${n}</button>`).join('');
-  panel.innerHTML = `
-    <div class="modal-title">🎨 Конструктор</div>
-    <div class="cs"><div class="cs-title">Шаблоны</div><div style="display:flex;flex-wrap:wrap;gap:4px">${presets}</div></div>
-    <div class="sep"></div>
-    <div class="cs"><div class="cs-title">Свой пресет</div>
-      <div class="cr"><input id="presetName" class="cp-select" placeholder="Название пресета"><button class="upload-btn" onclick="savePresetToCloud()">💾 Сохранить текущее</button></div>
-      <div style="margin-top:8px"><button class="upload-btn" onclick="loadPresetsFromCloud()">☁️ Загрузить из облака</button></div>
-      <div style="margin-top:8px"><button class="upload-btn" onclick="exportPreset()">⬇️ Экспорт JSON</button><label class="upload-btn" style="margin-left:4px;cursor:pointer">⬆️ Импорт JSON<input type="file" accept=".json" onchange="importPreset(this)" style="display:none"></label></div>
-      <div id="userPresets" style="margin-top:8px"></div>
-    </div>
-    <div class="sep"></div>
-    <div class="cs"><div class="cs-title">Шрифт</div>
-      <select class="cp-select" onchange="setCustomFont(this.value)">
-        <option value="">Системный</option>
-        <option value="Inter">Inter</option>
-        <option value="Roboto">Roboto</option>
-        <option value="Montserrat">Montserrat</option>
-        <option value="Playfair Display">Playfair Display</option>
-        <option value="Fira Code">Fira Code</option>
-        <option value="Russo One">Russo One</option>
-        <option value="Unbounded">Unbounded</option>
-        <option value="Comfortaa">Comfortaa</option>
-        <option value="Raleway">Raleway</option>
-        <option value="Nunito">Nunito</option>
-        <option value="Press Start 2P">Press Start 2P</option>
-        <option value="Minecraft">Minecraft</option>
-      </select>
-      <div style="margin-top:8px"><input type="file" accept=".woff,.woff2,.ttf,.otf" onchange="loadCustomFont(this)"></div>
-    </div>
-    <div class="sep"></div>
-    <div class="btn-row"><button class="btn btn-secondary" onclick="toggleConstructor()">Закрыть</button></div>`;
-  renderUserPresets();
 }
 
 function renderUserPresets() {
