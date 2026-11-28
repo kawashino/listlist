@@ -677,4 +677,4 @@ function switchCpTab(name){
   document.querySelectorAll('.cp-page').forEach(p=>p.classList.toggle('active',p.dataset.page===name));
   if (name === 'constructor') renderConstructor();
 }
-function toggleCustom(){ emit('panelOpen'); document.getElementById('customPanel').classList.toggle('open'); document.getElementById('panelDim').classList.toggle('show'); }
+function toggleCustom(){ emit('panelOpen'); document.getElementById('customPanel').classList.toggle('open'); document.getElementById('panelDim').classList.toggle('show'); if (document.getElementById('customPanel').classList.contains('open')) { const activeTab = document.querySelector('.cp-tab.active'); if (activeTab?.dataset?.tab === 'constructor') renderConstructor(); } }

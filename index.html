@@ -104,13 +104,13 @@
     <button class="icon-btn" onclick="toggleCustom()">✕</button>
   </div>
   <div class="cp-tabs">
-    <div class="cp-tab active" data-tab="bg" onclick="switchCpTab('bg')">🖼 Фон</div>
+    <div class="cp-tab active" data-tab="constructor" onclick="switchCpTab('constructor')">🎨 Конструктор</div>
+    <div class="cp-tab" data-tab="bg" onclick="switchCpTab('bg')">🖼 Фон</div>
     <div class="cp-tab" data-tab="cards" onclick="switchCpTab('cards')">🃏 Карточки</div>
     <div class="cp-tab" data-tab="rgb" onclick="switchCpTab('rgb')">🌈 RGB</div>
     <div class="cp-tab" data-tab="ui" onclick="switchCpTab('ui')">🖥 UI</div>
     <div class="cp-tab" data-tab="icons" onclick="switchCpTab('icons')">🖼 Иконки</div>
     <div class="cp-tab" data-tab="cats" onclick="switchCpTab('cats')">📂 Категории</div>
-    <div class="cp-tab" data-tab="constructor" onclick="switchCpTab('constructor')">🎨 Конструктор</div>
   </div>
   <div class="cp-body">
 
@@ -299,10 +299,7 @@
       <button class="btn btn-secondary" onclick="closeModal()">Отмена</button>
       <button class="btn btn-primary" id="saveBtn" onclick="saveItem()">Сохранить</button>
     </div>
-    <div class="cp-page" data-page="constructor" id="constructorPage">
-      <div id="constructorContent"></div>
-    </div>
-    <div class="cp-page" data-page="constructor" id="constructorPage">
+    <div class="cp-page active" data-page="constructor" id="constructorPage">
       <div id="constructorContent"></div>
     </div>
   </div>
