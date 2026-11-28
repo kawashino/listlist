@@ -125,7 +125,7 @@ function toggleConstructor() {
 }
 
 function renderConstructor() {
-  const panel = document.getElementById('constructorContent');
+  const panel = document.getElementById('constructorPanel');
   if (!panel) return;
 function renderConstructor() {
   const panel = document.getElementById('constructorPanel');
