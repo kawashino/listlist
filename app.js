@@ -125,6 +125,18 @@ function renderTabs() {
       ${cat.id.startsWith('cat_')?`<span class="tab-close" onclick="event.stopPropagation();removeCustomCat('${cat.id}')">✕</span>`:''}
     </div>`).join('');
   colorTabs();
+  // Dropdown for tabs variant
+  let dd = document.getElementById('tabsDropdown');
+  if (!dd) {
+    dd = document.createElement('select');
+    dd.id = 'tabsDropdown';
+    dd.className = 'cp-select tabs-dropdown';
+    dd.style.cssText = 'display:none;margin:8px auto;max-width:300px';
+    dd.onchange = (e) => setTab(e.target.value);
+    nav.parentElement?.insertBefore(dd, nav.nextSibling);
+  }
+  dd.innerHTML = cats.map(cat => `<option value="${cat.id}" ${currentTab===cat.id?'selected':''}>${cat.icon||'📂'} ${cat.name}</option>`).join('');
+  dd.style.display = (C.ui?.tabsVariant === 'dropdown') ? 'block' : 'none';
 }
 function colorTabs() {
   document.querySelectorAll('.tab').forEach(t => {
