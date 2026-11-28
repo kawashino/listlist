@@ -624,3 +624,41 @@ body, .item, .chips, .toast, .empty, .hover-card { font-family: var(--font), 'No
 .item.card-tile .item-title { font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
 .item.card-tile .item-meta, .item.card-tile .chips-row { display: none; }
 
+
+/* ===== D8 ?????????? ??????? ===== */
+/* ????? ?????? */
+body.focus-mode .item:not(.focused) { opacity: 0.3; filter: blur(2px); transition: opacity 0.3s, filter 0.3s; }
+body.focus-mode .item.focused { transform: scale(1.02); z-index: 2; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+/* ????? ?????? */
+body.reading-mode { font-size: 18px; }
+body.reading-mode .item { padding: 16px; margin-bottom: 12px; }
+body.reading-mode .item-meta { font-size: 15px; line-height: 1.7; }
+/* ???????? ????????? ?? ??????? */
+.item.st-watching { border-left: 3px solid var(--accent); }
+.item.st-done { border-left: 3px solid var(--done); }
+.item.st-want { border-left: 3px solid var(--text3); }
+.item.st-dropped { border-left: 3px solid var(--del); }
+/* ????????-??? ??? ???????? */
+.item .progress-bar { height: 4px; background: var(--border-color); border-radius: 2px; margin-top: 4px; overflow: hidden; }
+.item .progress-bar .fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s ease; }
+/* ???? ??????? ? ???? ??????? */
+.item .status-badge { position: absolute; top: 4px; left: 4px; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #fff; z-index: 1; backdrop-filter: blur(4px); }
+.item .status-badge.watching { background: var(--accent); }
+.item .status-badge.done { background: var(--done); }
+.item .status-badge.want { background: var(--text3); }
+/* ??????? ???????? */
+.rt-stars { color: #f59e0b; letter-spacing: 1px; }
+/* ???????? ??? ??????? */
+@keyframes scrollFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.item.scroll-animate { animation: scrollFadeIn 0.4s ease both; }
+/* Sticky ????????? ????? */
+.group-header { position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; font-weight: 600; border-bottom: 1px solid var(--border-color); }
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+.lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 8px; }
+/* ??????? ?????? */
+.breadcrumbs { display: flex; gap: 4px; font-size: 12px; color: var(--text3); margin-bottom: 8px; }
+.breadcrumbs span { cursor: pointer; }
+.breadcrumbs span:hover { color: var(--accent); }
+.breadcrumbs .sep { margin: 0 2px; }
+

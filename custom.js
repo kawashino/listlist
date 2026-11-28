@@ -106,6 +106,11 @@ function importPreset(inp) {
   };
   reader.readAsText(f);
 }
+function toggleFocusMode() { document.body.classList.toggle('focus-mode'); C.ui = C.ui || {}; C.ui.focusMode = document.body.classList.contains('focus-mode'); saveCustom(); }
+function toggleReadingMode() { document.body.classList.toggle('reading-mode'); C.ui = C.ui || {}; C.ui.readingMode = document.body.classList.contains('reading-mode'); saveCustom(); }
+function toggleStatusColors() { document.body.classList.toggle('status-colors'); C.ui = C.ui || {}; C.ui.statusColors = document.body.classList.contains('status-colors'); saveCustom(); }
+function openLightbox(url) { const lb = document.createElement('div'); lb.className = 'lightbox'; lb.innerHTML = `<img src="${url}">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb); }
+function haptic(type) { if (navigator.vibrate) { const patterns = { light: 10, medium: 25, heavy: 50, success: [10, 50, 10], error: [50, 30, 50] }; navigator.vibrate(patterns[type] || 10); } }
 function toggleConstructor() {
   C.constructorMode = !C.constructorMode;
   saveCustom();
@@ -207,6 +212,14 @@ function renderConstructor() {
         ${C.customFont ? `<option value="${C.customFont.name}" selected>${C.customFont.name}</option>` : ''}
       </select>
       <div style="margin-top:8px"><input type="file" accept=".woff,.woff2,.ttf,.otf" onchange="loadCustomFont(this)"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="cs"><div class="cs-title">Дополнительные функции</div>
+      <div class="rr"><span class="cl">Режим фокуса</span><label class="toggle"><input type="checkbox" ${C.ui?.focusMode?'checked':''} onchange="toggleFocusMode()"><span class="tslider"></span></label></div>
+      <div class="rr"><span class="cl">Режим чтения</span><label class="toggle"><input type="checkbox" ${C.ui?.readingMode?'checked':''} onchange="toggleReadingMode()"><span class="tslider"></span></label></div>
+      <div class="rr"><span class="cl">Цвета по статусу</span><label class="toggle"><input type="checkbox" ${C.ui?.statusColors?'checked':''} onchange="toggleStatusColors()"><span class="tslider"></span></label></div>
+      <div class="rr"><span class="cl">Анимация при скролле</span><label class="toggle"><input type="checkbox" ${C.ui?.scrollAnim?'checked':''} onchange="setU('scrollAnim',this.checked)"><span class="tslider"></span></label></div>
+      <div class="rr"><span class="cl">Вибрация</span><label class="toggle"><input type="checkbox" ${C.ui?.vib?'checked':''} onchange="setU('vib',this.checked)"><span class="tslider"></span></label></div>
     </div>
     <div class="sep"></div>
     <div class="btn-row"><button class="btn btn-secondary" onclick="switchCpTab('bg')">← Назад к настройкам</button></div>`;
@@ -475,9 +488,10 @@ function applyCustom(){
   const sw=document.getElementById('searchWrap'); if(sw) sw.style.display=C.showSearch?'block':'none';
   // icons
   applyAllIcons();
-  // rgb reset if off
-  if(!C.rgb.text)     document.querySelectorAll('.item-title').forEach(el=>el.style.color='');
-  if(!C.rgb.metaText) document.querySelectorAll('.item-meta').forEach(el=>el.style.color='');
+  // Apply D8 modes
+  if (C.ui?.focusMode) document.body.classList.add('focus-mode');
+  if (C.ui?.readingMode) document.body.classList.add('reading-mode');
+  if (C.ui?.statusColors) document.body.classList.add('status-colors');
   emit('customApplied');
 }
 

@@ -32,13 +32,14 @@ function renderList(){
 
   list.innerHTML=arr.map(i=>{
     const st=sOf(i),rs=Object.entries(i.ratings||{}).filter(([,v])=>v>0).map(([k,v])=>esc(k)+' '+v).join(' · ');
-    const prog=(EP.includes(i.cat)&&i.total)?`<span>${i.cat==='manga'?'гл. ':''}${i.episode||0}/${i.total}${st!=='done'?`<button class="pp" onclick="bump('${i.id}')" title="Отметить следующую серию/главу">+1</button>`:''}</span>`:'';
+    const prog=(EP.includes(i.cat)&&i.total)?`<span>${i.cat==='manga'?'гл. ':''}${i.episode||0}/${i.total}${st!=='done'?`<button class="pp" onclick="bump('${i.id}')" title="Отметить следующую серию/главу">+1</button>`:''}</span>${st!=='done'?`<div class="progress-bar"><div class="fill" style="width:${Math.min(100,((i.episode||0)/i.total)*100)}%"></div></div>`:''}`:'';
     const tags=(i.tags||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span class="tg">${esc(t)}</span>`).join('');
     const gs=genresOf(i).slice(0,4).map(t=>`<span class="tg">${esc(t)}</span>`).join('');
     const w=Object.keys(i.wants||{});
     return `<div class="item cat-${i.cat.replace(/^cat_/,'custom')} st-${st}${w.length>1?' both':''}${SEL.has(i.id)?' sel':''} card-${U().cardVariant||'classic'}" data-id="${i.id}" data-title="${esc(i.title)}" tabindex="0" role="button" aria-label="${esc(i.title)}">
       <label class="tsel" onclick="event.stopPropagation()" title="Выбрать"><input type="checkbox" ${SEL.has(i.id)?'checked':''} onchange="toggleSel('${i.id}')"></label>
-      ${i.poster?`<img class="poster" loading="lazy" src="${esc(i.poster)}" alt="${esc(i.title)}" onerror="this.remove()">`:''}
+      ${i.total?`<div class="status-badge ${st}">${ST[st]}</div>`:''}
+      ${i.poster?`<img class="poster" loading="lazy" src="${esc(i.poster)}" alt="${esc(i.title)}" onerror="this.remove()" onclick="openLightbox('${esc(i.poster)}')" style="cursor:zoom-in">`:''}
       <div class="check" onclick="toggleDone('${i.id}')">${st==='done'?(ic.check?`<img src="${ic.check}">`:'✓'):''}</div>
       <div class="item-body"><div class="item-title" style="cursor:pointer" onclick="openInfo('${i.id}')">${esc(i.title)}</div>
         ${i.note?`<div class="item-meta">${esc(i.note)}</div>`:''}
@@ -46,7 +47,7 @@ function renderList(){
         <div class="chips-row"><span class="stb" onclick="toggleWant('${i.id}')">${w.length?'💗 '+w.map(esc).join(', '):'🤍 хочу'}</span></div>
         ${i.total?`<div class="chips-row">${prog}</div>`:''}
         ${i.franchise?`<div class="chips-row"><span class="tg" style="cursor:pointer" data-f="${esc(i.franchise)}" onclick="setFr(this.dataset.f)">🔗 ${esc(i.franchise)} ${frProg(i.franchise)}</span></div>`:''}
-        ${rs?`<div class="chips-row"><span class="rt">⭐ ${rs}</span></div>`:''}
+        ${rs?`<div class="chips-row"><span class="rt-stars">${'★'.repeat(Math.round(avgR(i)))}${'☆'.repeat(10-Math.round(avgR(i)))}</span> <span class="rt">⭐ ${rs}</span></div>`:''}
         ${i.coll?`<div class="chips-row"><span class="tg">📁 ${esc(i.coll)}</span></div>`:''}
         ${gs||tags?`<div class="chips-row chips-genres">${gs} ${gs&&tags?' ':''}${tags}</div>`:''}
         ${i.link?`<a href="${esc(i.link)}" target="_blank" style="font-size:11px;color:var(--accent2);text-decoration:none">🔗 Открыть</a>`:''}
