@@ -1,0 +1,1 @@
+export async function upload(url,file){const fd=new FormData();fd.append('file',file);const r=await fetch(url,{method:'POST',body:fd});return r.json();}
