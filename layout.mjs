@@ -1,0 +1,1 @@
+export function setLayout(mode){document.body.dataset.layout=mode;}
