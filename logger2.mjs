@@ -1,0 +1,1 @@
+export const logger2={debug:(...a)=>console.debug(...a),warn:(...a)=>console.warn(...a)};
