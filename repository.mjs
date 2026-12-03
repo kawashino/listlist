@@ -1,0 +1,1 @@
+export class Repository{constructor(api){this.api=api;}async all(){return this.api.list();}}
