@@ -1,0 +1,1 @@
+export class HttpClient{constructor(base){this.base=base;}async get(p){const r=await fetch(this.base+p);return r.json();}}
