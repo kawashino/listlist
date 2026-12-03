@@ -1,0 +1,1 @@
+export function filterItems(items,pred){return items.filter(pred);}
