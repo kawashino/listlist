@@ -1,0 +1,1 @@
+export function pick(obj,keys){return keys.reduce((a,k)=>({...a,[k]:obj[k]}),{});}
