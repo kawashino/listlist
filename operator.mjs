@@ -1,0 +1,1 @@
+export const mapOp=fn=>src=>({subscribe:o=>src.subscribe({next:v=>o.next?.(fn(v))})});
