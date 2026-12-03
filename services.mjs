@@ -1,0 +1,1 @@
+export const services={items:{list:async()=>[],create:async x=>x}};
