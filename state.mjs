@@ -1,0 +1,1 @@
+export function createStore(reducer, initial){let state=initial;const subs=[];return {getState:()=>state,dispatch:a=>{state=reducer(state,a);subs.forEach(f=>f(state));},subscribe:f=>{subs.push(f);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1);};}};}
