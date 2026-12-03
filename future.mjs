@@ -1,0 +1,1 @@
+export function Future(exec){return {fork:(rej,res)=>exec(rej,res)};}
