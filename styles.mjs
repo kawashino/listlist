@@ -1,0 +1,1 @@
+export function injectCSS(css){const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);}
