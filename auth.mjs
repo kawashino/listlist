@@ -1,0 +1,1 @@
+export function isAuthed(){return !!localStorage.getItem('wl_auth');}export function logout(){localStorage.removeItem('wl_auth');sessionStorage.removeItem('wl_auth');}
