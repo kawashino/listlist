@@ -1,0 +1,1 @@
+export const env={isDev:()=>location.hostname==='localhost'};
