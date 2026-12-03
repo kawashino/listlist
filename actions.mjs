@@ -1,0 +1,1 @@
+export const actions={setItems:items=>({type:'SET_ITEMS',payload:items})};
