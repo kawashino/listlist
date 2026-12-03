@@ -1,0 +1,1 @@
+export function combineReducers(rs){return (s,a)=>Object.keys(rs).reduce((acc,k)=>({...acc,[k]:rs[k](s[k],a)}),{});}
