@@ -1,0 +1,1 @@
+export const perf={mark:n=>performance.mark(n),measure:(n,s,e)=>performance.measure(n,s,e)};
