@@ -1,0 +1,1 @@
+export const i18n={t:k=>k, setLang:l=>{}};
