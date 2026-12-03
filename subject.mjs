@@ -1,0 +1,1 @@
+export class Subject{constructor(){this.obs=[];}next(v){this.obs.forEach(o=>o.next?.(v));}subscribe(o){this.obs.push(o);}}
