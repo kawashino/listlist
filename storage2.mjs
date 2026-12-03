@@ -1,0 +1,1 @@
+export const storage2={get:k=>sessionStorage.getItem(k),set:(k,v)=>sessionStorage.setItem(k,v)};
