@@ -1,0 +1,1 @@
+export const analytics={track:(e,p={})=>console.log('track',e,p)};
