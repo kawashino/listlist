@@ -1,0 +1,1 @@
+export function navigate(route){location.hash=route;}
