@@ -1,0 +1,1 @@
+export async function retry(fn,times=3){let e;for(let i=0;i<times;i++){try{return await fn();}catch(err){e=err;}}throw e;}
