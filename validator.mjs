@@ -1,0 +1,1 @@
+export function validateItem(i){return !!i?.title;}
