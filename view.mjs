@@ -1,0 +1,1 @@
+export class View{render(state){return `<div>${Object.keys(state.items||{}).length}</div>`;}}
