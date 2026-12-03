@@ -1,0 +1,1 @@
+export function memo(fn){const cache=new Map();return (...a)=>{const k=JSON.stringify(a);if(cache.has(k))return cache.get(k);const r=fn(...a);cache.set(k,r);return r;};}
