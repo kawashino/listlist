@@ -1,0 +1,1 @@
+export function enableDnd(el,onDrop){el.setAttribute('draggable','true');el.addEventListener('dragend',e=>onDrop?.(e));}
