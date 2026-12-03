@@ -1,0 +1,1 @@
+export const persist={save:(k,v)=>localStorage.setItem(k,JSON.stringify(v)),load:k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}}
