@@ -1,0 +1,1 @@
+export function sortItems(items,cmp){return [...items].sort(cmp);}
