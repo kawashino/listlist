@@ -1,0 +1,1 @@
+export class Controller{constructor(store,repo){this.store=store;this.repo=repo;}async load(){const items=await this.repo.all();this.store.dispatch({type:'SET_ITEMS',payload:items});}}
