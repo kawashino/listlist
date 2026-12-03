@@ -1,0 +1,1 @@
+export function renderShell(){return '<div id="app"></div>';}
