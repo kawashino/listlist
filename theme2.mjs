@@ -1,0 +1,1 @@
+export function applyTheme2(vars){const r=document.documentElement;Object.entries(vars).forEach(([k,v])=>r.style.setProperty(k,v));}
