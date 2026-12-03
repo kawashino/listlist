@@ -1,0 +1,1 @@
+export function withTimeout(p,ms=5000){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);}
