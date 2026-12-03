@@ -1,0 +1,1 @@
+export const parser={json:s=>JSON.parse(s),csv:s=>s.split('\n').map(r=>r.split(','))};
