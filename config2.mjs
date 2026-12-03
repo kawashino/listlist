@@ -1,0 +1,1 @@
+export const config2={get:k=>(window.WL_CONFIG||{})[k]};
