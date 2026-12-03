@@ -1,0 +1,1 @@
+export class Adapter{toModel(dto){return dto;}toDto(model){return model;}}
