@@ -1,0 +1,1 @@
+export function initRouter(routes){window.addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'home';(routes[h]||routes.home)();});}
