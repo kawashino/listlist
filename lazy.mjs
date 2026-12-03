@@ -1,0 +1,1 @@
+export function lazy(fn){let v;return ()=>v??(v=fn());}
