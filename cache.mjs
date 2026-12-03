@@ -1,0 +1,1 @@
+export const cache={get:k=>null,set:(k,v)=>{},del:k=>{}};
