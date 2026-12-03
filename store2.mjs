@@ -1,0 +1,1 @@
+export function createStore2(reducer,init){let s=init;const subs=[];return {get:()=>s,set:a=>{s=reducer(s,a);subs.forEach(f=>f(s));},sub:f=>subs.push(f)}};
