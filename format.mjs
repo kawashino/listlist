@@ -1,0 +1,1 @@
+export const fmt={num:n=>Number(n).toLocaleString('ru')};

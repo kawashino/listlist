@@ -1,0 +1,1 @@
+export const arr={uniq:a=>[...new Set(a)],chunk:(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,(i+1)*n))};
