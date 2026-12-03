@@ -1,0 +1,1 @@
+export function benchmark(fn,iters=1000){const t=performance.now();for(let i=0;i<iters;i++)fn();return performance.now()-t;}
