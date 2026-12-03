@@ -1,0 +1,1 @@
+export function renderList(container,html){container.innerHTML=html;}
