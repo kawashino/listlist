@@ -1,0 +1,1 @@
+export function bindKeys(map){document.addEventListener('keydown',e=>{const h=map[e.key];if(h){e.preventDefault();h();}});}
