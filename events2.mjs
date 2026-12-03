@@ -1,0 +1,1 @@
+export function emit2(name,detail){document.dispatchEvent(new CustomEvent(name,{detail}));}export function on2(name,fn){document.addEventListener(name,fn);}
