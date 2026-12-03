@@ -1,0 +1,1 @@
+export const formatter={date:d=>new Date(d).toLocaleDateString('ru')};
