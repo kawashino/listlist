@@ -1,0 +1,1 @@
+export function trace(fn,name){return (...a)=>{console.time(name);const r=fn(...a);console.timeEnd(name);return r;};}
