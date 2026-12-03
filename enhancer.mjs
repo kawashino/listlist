@@ -1,0 +1,1 @@
+export function applyMiddleware(...mws){return createStore=>(...a)=>{const store=createStore(...a);let dispatch=store.dispatch;const chain=mws.map(mw=>mw(store));dispatch=chain.reduceRight((a,b)=>b(a),dispatch);store.dispatch=dispatch;return store;};}
