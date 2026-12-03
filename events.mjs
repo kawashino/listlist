@@ -1,0 +1,1 @@
+export const bus={on:(e,f)=>(window.__bus=(window.__bus||{}))[e]=(window.__bus[e]||[]).concat(f),emit:(e,...a)=>(window.__bus?.[e]||[]).forEach(f=>f(...a))};
