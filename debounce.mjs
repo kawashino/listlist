@@ -1,0 +1,1 @@
+export function debounce(fn,ms=200){let t;return (...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
