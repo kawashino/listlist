@@ -1,0 +1,1 @@
+export class Presenter{constructor(view,store){this.view=view;this.store=store;}render(){return this.view.render(this.store.getState());}}
