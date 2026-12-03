@@ -1,0 +1,1 @@
+export function Button(label){const b=document.createElement('button');b.textContent=label;return b;}
