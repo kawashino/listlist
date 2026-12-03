@@ -1,0 +1,1 @@
+export const settings={load:()=>JSON.parse(localStorage.getItem('wl_settings')||'{}'),save:s=>localStorage.setItem('wl_settings',JSON.stringify(s))};
