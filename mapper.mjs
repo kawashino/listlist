@@ -1,0 +1,1 @@
+export function mapItems(rows){return rows.map(r=>({...r}));}
