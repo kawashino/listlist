@@ -1,0 +1,1 @@
+export class AsyncSubject{constructor(){this.last=null;this.done=false;this.obs=[];}next(v){this.last=v;}complete(){this.done=true;this.obs.forEach(o=>{o.next?.(this.last);o.complete?.();});}}
