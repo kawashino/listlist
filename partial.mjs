@@ -1,0 +1,1 @@
+export function partial(fn,...preset){return (...rest)=>fn(...preset,...rest);}
