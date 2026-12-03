@@ -1,0 +1,1 @@
+export function invariant(cond,msg='invariant violated'){if(!cond)throw new Error(msg);}
