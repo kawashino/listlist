@@ -1,0 +1,1 @@
+export function Card(title){const d=document.createElement('div');d.className='card';d.textContent=title;return d;}
