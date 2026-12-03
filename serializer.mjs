@@ -1,0 +1,1 @@
+export const serialize={json:o=>JSON.stringify(o),parse:s=>JSON.parse(s)};
