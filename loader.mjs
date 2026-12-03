@@ -1,0 +1,1 @@
+export function showLoader(){const d=document.createElement('div');d.id='loader';d.textContent='Загрузка...';document.body.appendChild(d);return d;}export function hideLoader(){document.getElementById('loader')?.remove();}
