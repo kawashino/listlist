@@ -1,0 +1,1 @@
+export function openModalEl(el){el.classList.add('open');}export function closeModalEl(el){el.classList.remove('open');}
