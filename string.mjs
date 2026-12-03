@@ -1,0 +1,1 @@
+export const str={slug:s=>s.toLowerCase().replace(/\s+/g,'-').replace(/[^\w-]/g,'')};

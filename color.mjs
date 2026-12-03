@@ -1,0 +1,1 @@
+export const color={hexToRgb:h=>{const m=h.match(/\w\w/g).map(x=>parseInt(x,16));return {r:m[0],g:m[1],b:m[2]};}};
