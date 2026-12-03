@@ -1,0 +1,1 @@
+export async function sbGet(path){const r=await fetch(path);return r.json();}
