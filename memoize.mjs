@@ -1,0 +1,1 @@
+export function memoize(fn){const c=new Map();return (...a)=>{const k=a.join('|');if(c.has(k))return c.get(k);const r=fn(...a);c.set(k,r);return r;};}
