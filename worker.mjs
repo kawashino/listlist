@@ -1,0 +1,1 @@
+export function runWorker(fn){return new Promise(res=>{const w=new Worker(URL.createObjectURL(new Blob([`self.onmessage=e=>{postMessage((${fn})(e.data))}`],{type:'application/javascript'})));w.onmessage=e=>{res(e.data);w.terminate();};w.postMessage(null);});}
