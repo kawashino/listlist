@@ -1,0 +1,1 @@
+export const shortcuts={register:(k,fn)=>{},run:k=>{}};
