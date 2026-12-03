@@ -1,0 +1,1 @@
+export async function fetcher(url,opts){const r=await fetch(url,opts);return r.ok?r.json():Promise.reject(r.status);}
