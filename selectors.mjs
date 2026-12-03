@@ -1,0 +1,1 @@
+export const selectors={items:s=>Object.values(s.items||{})};
