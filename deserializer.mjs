@@ -1,0 +1,1 @@
+export const deserialize={fromJSON:s=>JSON.parse(s)};
