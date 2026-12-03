@@ -1,0 +1,1 @@
+export function guard(cond,fn){if(cond)fn();}
