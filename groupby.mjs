@@ -1,0 +1,1 @@
+export function groupBy(arr,key){return arr.reduce((a,x)=>((a[x[key]]=(a[x[key]]||[])).push(x),a),{});}
