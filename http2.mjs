@@ -1,0 +1,1 @@
+export async function get2(url){const r=await fetch(url);return r.text();}
