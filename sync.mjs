@@ -1,0 +1,1 @@
+export async function sync(fn){try{return await fn();}catch(e){console.error(e);throw e;}}
