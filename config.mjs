@@ -1,0 +1,1 @@
+export const CFG = window.WL_CONFIG || {};
