@@ -1,0 +1,1 @@
+export function virtualize(items,render){items.forEach(render);}
