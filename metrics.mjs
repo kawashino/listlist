@@ -1,0 +1,1 @@
+export const metrics={track:(n,v=1)=>console.log('metric',n,v)};
