@@ -1,0 +1,1 @@
+export function cancellable(fn){const ctrl=new AbortController();const p=fn(ctrl.signal);return {promise:p,cancel:()=>ctrl.abort()};}
