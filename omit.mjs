@@ -1,0 +1,1 @@
+export function omit(obj,keys){const s=new Set(keys);return Object.fromEntries(Object.entries(obj).filter(([k])=>!s.has(k)));}
