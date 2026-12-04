@@ -1,0 +1,1 @@
+export function update(root,html){root.innerHTML=html;}
