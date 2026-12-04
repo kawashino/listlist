@@ -1,0 +1,1 @@
+export function render2(root,html){root.innerHTML=html;}
