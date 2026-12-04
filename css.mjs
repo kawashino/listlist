@@ -1,0 +1,1 @@
+export function css(strings,...vals){return strings.reduce((a,s,i)=>a+s+(vals[i]??''),'');}
