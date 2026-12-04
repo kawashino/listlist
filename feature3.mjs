@@ -1,0 +1,1 @@
+export const feature3={isEnabled:f=>false,enable:f=>{}};
