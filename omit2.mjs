@@ -1,0 +1,1 @@
+export function omit2(obj,keys){const s=new Set(keys);const r={};for(const k in obj)if(!s.has(k))r[k]=obj[k];return r;}
