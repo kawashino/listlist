@@ -1,0 +1,1 @@
+export function on3(el,ev,fn){el.addEventListener(ev,fn);return ()=>el.removeEventListener(ev,fn);}export function off3(el,ev,fn){el.removeEventListener(ev,fn);}
