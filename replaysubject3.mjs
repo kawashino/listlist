@@ -1,0 +1,1 @@
+export class ReplaySubject3{constructor(n=1){this.n=n;this.buf=[];this.obs=[];}next(v){this.buf.push(v);if(this.buf.length>this.n)this.buf.shift();this.obs.forEach(o=>o.next?.(v));}subscribe(o){this.buf.forEach(v=>o.next?.(v));this.obs.push(o);return()=>{const i=this.obs.indexOf(o);if(i>=0)this.obs.splice(i,1);};}}
