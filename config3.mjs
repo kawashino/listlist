@@ -1,0 +1,1 @@
+export const config3={all:()=>window.WL_CONFIG||{}};
