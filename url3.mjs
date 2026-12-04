@@ -1,0 +1,1 @@
+export function parseQuery2(s){const u=new URL(s,location.href);return Object.fromEntries(u.searchParams);}
