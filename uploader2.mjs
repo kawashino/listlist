@@ -1,0 +1,1 @@
+export async function upload2(url,file,onProgress){const xhr=new XMLHttpRequest();xhr.open('POST',url);xhr.send(file);return new Promise((res,rej)=>{xhr.onload=()=>res(xhr.response);xhr.onerror=rej;});}
