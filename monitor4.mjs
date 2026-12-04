@@ -1,0 +1,1 @@
+export function monitor4(fn){return (...a)=>{try{return fn(...a);}catch(e){console.error(e);}};}
