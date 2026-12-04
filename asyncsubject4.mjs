@@ -1,0 +1,1 @@
+export class AsyncSubject4{constructor(){this.last=null;this.done=false;this.obs=[];}next(v){this.last=v;}complete(){this.done=true;this.obs.forEach(o=>{o.next?.(this.last);o.complete?.();});}subscribe(o){this.obs.push(o);if(this.done){o.next?.(this.last);o.complete?.();}return()=>{const i=this.obs.indexOf(o);if(i>=0)this.obs.splice(i,1);};}}
