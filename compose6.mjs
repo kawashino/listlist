@@ -1,0 +1,1 @@
+export const compose6=(...fns)=>x=>fns.reduceRight((v,f)=>f(v),x);
