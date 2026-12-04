@@ -1,0 +1,1 @@
+export function unmount(root){root.innerHTML='';}
