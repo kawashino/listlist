@@ -1,0 +1,1 @@
+export function reconcile(root,html){root.innerHTML=html;}
