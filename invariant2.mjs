@@ -1,0 +1,1 @@
+export function invariant2(cond,msg='inv'){if(!cond)throw new Error(msg);}
