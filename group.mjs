@@ -1,0 +1,1 @@
+export function group(arr,key){return arr.reduce((a,x)=>((a[x[key]]??=[]).push(x),a),{});}
