@@ -1,0 +1,1 @@
+export function template(strings,...vals){return strings.reduce((a,s,i)=>a+s+(vals[i]??''),'');}
