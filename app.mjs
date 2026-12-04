@@ -1,0 +1,1 @@
+export function createApp(){return {start:()=>console.log('app started')}};
