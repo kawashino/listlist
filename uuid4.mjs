@@ -1,0 +1,1 @@
+export const uuid4=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Math.random().toString(36).slice(2);
