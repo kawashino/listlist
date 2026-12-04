@@ -1,0 +1,1 @@
+export const pipe5=(...fns)=>x=>fns.reduce((v,f)=>f(v),x);
