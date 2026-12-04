@@ -1,0 +1,1 @@
+export function html(strings,...vals){return strings.reduce((a,s,i)=>a+s+(vals[i]??''),'');}
