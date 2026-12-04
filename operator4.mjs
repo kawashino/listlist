@@ -1,0 +1,1 @@
+export const mapOp4=fn=>src=>({subscribe:o=>src.subscribe({next:v=>o.next?.(fn(v))})});export const filterOp4=pred=>src=>({subscribe:o=>src.subscribe({next:v=>{if(pred(v))o.next?.(v);}})});
