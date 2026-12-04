@@ -1,0 +1,1 @@
+export class BehaviorSubject3{constructor(v){this.value=v;this.obs=[];}next(v){this.value=v;this.obs.forEach(o=>o.next?.(v));}getValue(){return this.value;}subscribe(o){this.obs.push(o);o.next?.(this.value);return()=>{const i=this.obs.indexOf(o);if(i>=0)this.obs.splice(i,1);};}}
