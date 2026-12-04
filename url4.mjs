@@ -1,0 +1,1 @@
+export function buildUrl2(base,params){const u=new URL(base);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));return u.toString();}
