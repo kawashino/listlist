@@ -1,0 +1,1 @@
+export const random2={float:(min,max)=>Math.random()*(max-min)+min};
