@@ -1,0 +1,1 @@
+export function curry3(fn){return function c(...a){return a.length>=fn.length?fn(...a):(...b)=>c(...a,...b);};}
