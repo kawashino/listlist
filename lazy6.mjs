@@ -1,0 +1,1 @@
+export function lazy6(fn){let v;return ()=>v===undefined?(v=fn()):v;}
