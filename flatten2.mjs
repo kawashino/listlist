@@ -1,0 +1,1 @@
+export const flatten2=arr=>arr.reduce((a,x)=>a.concat(Array.isArray(x)?flatten2(x):x),[]);
