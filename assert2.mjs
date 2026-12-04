@@ -1,0 +1,1 @@
+export function assert2(cond,msg='assert'){if(!cond)throw new Error(msg);}
