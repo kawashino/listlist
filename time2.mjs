@@ -1,0 +1,1 @@
+export const time2={now:()=>new Date().toISOString()};
