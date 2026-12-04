@@ -1,0 +1,1 @@
+export function isUrl2(s){try{new URL(s);return true;}catch{return false;}}
