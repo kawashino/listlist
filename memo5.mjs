@@ -1,0 +1,1 @@
+export function memo5(fn){const c=new Map();return (...a)=>{const k=JSON.stringify(a);if(!c.has(k))c.set(k,fn(...a));return c.get(k);};}
