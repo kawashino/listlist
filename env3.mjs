@@ -1,0 +1,1 @@
+export const env3={isProd:()=>location.hostname!=='localhost'};
