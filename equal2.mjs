@@ -1,0 +1,1 @@
+export const equal2=(a,b)=>a===b||JSON.stringify(a)===JSON.stringify(b);
