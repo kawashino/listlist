@@ -1,0 +1,1 @@
+export function jsx(tag,props,...children){return {tag,props,children};}
