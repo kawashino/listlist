@@ -1,0 +1,1 @@
+export function Task5(run){return {run, map:fn=>Task5(x=>fn(run(x)))};}
