@@ -1,0 +1,1 @@
+export const uuid2=()=> (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36));
