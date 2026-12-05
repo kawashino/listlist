@@ -1,0 +1,1 @@
+export function once8(fn){let done=false,res;return (...a)=>done?res:(done=true,res=fn(...a));}
