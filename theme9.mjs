@@ -1,0 +1,1 @@
+export function applyTheme9(vars){Object.entries(vars).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));}
