@@ -1,0 +1,1 @@
+export const clone7=o=>structuredClone?structuredClone(o):JSON.parse(JSON.stringify(o));
