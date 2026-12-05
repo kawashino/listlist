@@ -1,0 +1,1 @@
+export class Stream6{constructor(){this.subs=[];}emit(v){this.subs.forEach(f=>f(v));}subscribe(f){this.subs.push(f);return()=>{const i=this.subs.indexOf(f);if(i>=0)this.subs.splice(i,1);};}}
