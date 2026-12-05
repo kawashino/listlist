@@ -1,0 +1,1 @@
+export const merge7=(a,b)=>Object.assign({},a,b);
