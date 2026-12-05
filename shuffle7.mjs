@@ -1,0 +1,1 @@
+export function shuffle7(arr){return [...arr].sort(()=>Math.random()-0.5);}
