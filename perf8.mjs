@@ -1,0 +1,1 @@
+export const perf8={now:()=>performance.now()};
