@@ -1,0 +1,1 @@
+export const Some8=v=>({some:true,value:v});export const None8=()=>({some:false});
