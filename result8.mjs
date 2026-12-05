@@ -1,0 +1,1 @@
+export const Ok8=v=>({ok:true,value:v});export const Err8=e=>({ok:false,error:e});
