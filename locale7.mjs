@@ -1,0 +1,1 @@
+export const locale7={lang:()=>navigator.language||'ru'};
