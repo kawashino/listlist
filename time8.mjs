@@ -1,0 +1,1 @@
+export const time8={sleep:ms=>new Promise(r=>setTimeout(r,ms))};
