@@ -1,0 +1,1 @@
+export const formatter7={number:n=>n.toLocaleString('ru')};
