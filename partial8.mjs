@@ -1,0 +1,1 @@
+export function partial8(fn,...p){return (...r)=>fn(...p,...r);}
