@@ -1,0 +1,1 @@
+export function guard8(cond,fn){if(!cond)return;fn();}
