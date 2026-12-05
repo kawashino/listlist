@@ -1,0 +1,1 @@
+export function formatCurrency6(n,currency='RUB'){return new Intl.NumberFormat('ru-RU',{style:'currency',currency}).format(n);}
