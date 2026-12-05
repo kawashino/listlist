@@ -1,0 +1,1 @@
+export function trace8(fn,name){return (...a)=>{console.group(name);const r=fn(...a);console.groupEnd();return r;};}
