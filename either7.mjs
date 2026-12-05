@@ -1,0 +1,1 @@
+export const Left7=v=>({tag:'left',value:v});export const Right7=v=>({tag:'right',value:v});
