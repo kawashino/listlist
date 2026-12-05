@@ -1,0 +1,1 @@
+export function Observable6(subscribe){return {subscribe,map:fn=>Observable6(o=>subscribe({next:v=>o.next?.(fn(v))}))};}
