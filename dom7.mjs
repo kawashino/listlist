@@ -1,0 +1,1 @@
+export function qs5(sel,root=document){return root.querySelector(sel);}export function qsa5(sel,root=document){return [...root.querySelectorAll(sel)];}
