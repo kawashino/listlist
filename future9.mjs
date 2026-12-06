@@ -1,0 +1,1 @@
+export function Future9(exec){return {fork:(rej,res)=>exec(rej,res),map:fn=>Future9((rej,res)=>exec(rej,x=>res(fn(x))))};}
