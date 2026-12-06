@@ -1,1 +1,1 @@
-export const flatten10=arr=>arr.reduce((a,x)=>a.concat(Array.isArray(x)?flatten10(x):x),[]);
+export function flatten10(a){return a.flat(Infinity);}
