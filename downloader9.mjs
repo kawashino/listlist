@@ -1,0 +1,1 @@
+export async function download9(url){const r=await fetch(url);return r.blob();}
