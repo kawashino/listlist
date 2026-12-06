@@ -1,0 +1,1 @@
+export function partial10(fn,...p){return (...r)=>fn(...p,...r);}
