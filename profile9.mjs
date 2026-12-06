@@ -1,0 +1,1 @@
+export function profile9(fn){return (...a)=>{const t=performance.now();const r=fn(...a);console.log('profile9',performance.now()-t);return r;};}
