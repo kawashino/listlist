@@ -1,0 +1,1 @@
+export const metrics9={increment:(n,v=1)=>{},gauge:(n,v)=>{}};
