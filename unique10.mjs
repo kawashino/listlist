@@ -1,0 +1,1 @@
+export const unique10=arr=>Array.from(new Set(arr));
