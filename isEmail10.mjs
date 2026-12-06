@@ -1,0 +1,1 @@
+export function isEmail10(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);}
