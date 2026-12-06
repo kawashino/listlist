@@ -1,0 +1,1 @@
+export function hslToHex8(h,s,l){s/=100;l/=100;const k=n=>{const a=s*Math.min(l,1-l);const f=(n+h/30)%12;return l-a*Math.max(Math.min(f-3,9-f,1),-1);};return '#'+[0,8,4].map(n=>Math.round(k(n)*255).toString(16).padStart(2,'0')).join('');}
