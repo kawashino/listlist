@@ -1,1 +1,1 @@
-export function partial10(fn,...p){return (...r)=>fn(...p,...r);}
+export function partial10(fn,...preset){return (...args)=>fn(...preset,...args);}
