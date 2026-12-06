@@ -1,0 +1,1 @@
+export class Cache11{constructor(){this.m=new Map();}has(k){return this.m.has(k);}get(k){return this.m.get(k);}set(k,v){this.m.set(k,v);return this;}delete(k){this.m.delete(k);}}
