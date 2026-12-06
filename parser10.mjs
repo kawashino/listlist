@@ -1,0 +1,1 @@
+export const parser10={json:s=>JSON.parse(s),text:s=>s};
