@@ -1,1 +1,1 @@
-export function once10(fn){let done=false,res;return (...a)=>done?res:(done=true,res=fn(...a));}
+export function once10(fn){let done=false,res;return (...a)=>{if(!done){done=true;res=fn(...a);}return res;};}
